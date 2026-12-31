@@ -47,10 +47,10 @@ Show the script if the person asked to review it. If they said to just make the 
 
 - Voice: Kokoro `am_michael`, speed `0.95`, clear pace. Do not speed it up.
 - `python scripts/voice.py script.txt voice.wav voice_timing.json`
-- `voice.py` writes the start and end of each line and converts numbers for speech, including years and dates. Four-digit numbers from 1100 to 2099 are usually read as years; use a comma, as in `1,342`, to read one as a quantity.
+- `voice.py` writes the start and end of each line and converts numbers for speech, including years, dates, times, prices, and fractions. Four-digit numbers from 1000 to 2099 are usually read as years; use a comma, as in `1,342`, to read one as a quantity.
 - `python scripts/make_captions.py voice_timing.json captions.json`
   - Splits each line into short phrases, usually 3 to 7 words, and marks one gold keyword with asterisks. Review the result and change the keywords if needed.
-  - Timing within each line is estimated by distributing words proportionally. A line shorter than 3 words stays as one caption.
+  - Timing within each line is estimated from the number of letters and digits in each phrase. A line shorter than 3 words stays as one caption.
 - Keep the phrase timings. Every entrance is placed on the words it illustrates.
 - Burn captions. Do not leave the video without them.
 

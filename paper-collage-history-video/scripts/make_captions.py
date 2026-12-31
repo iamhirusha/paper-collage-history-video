@@ -4,7 +4,7 @@
 Usage:
   python make_captions.py voice_timing.json captions.json
 
-Phrase times are proportional to word count within each existing narration line.
+Phrase times are proportional to letter and digit count within each existing narration line.
 """
 import json, re, sys
 from pathlib import Path
@@ -91,16 +91,19 @@ def make_captions(timing):
     captions = []
     for line in lines:
         chunks = split_line(line["text"])
-        total = sum(len(c) for c in chunks)
+        weights = [sum(ch.isalnum() for word in c for ch in word) for c in chunks]
+        if chunks and not sum(weights):
+            weights = [len(c) for c in chunks]
+        total = sum(weights)
         if not total:
             continue
         start, end = float(line["start"]), float(line["end"])
         if end < start:
             raise ValueError(f"Line ends before it starts: {line['text']}")
         used = 0
-        for chunk in chunks:
+        for chunk, weight in zip(chunks, weights):
             a = start + (end - start) * used / total
-            used += len(chunk)
+            used += weight
             b = start + (end - start) * (used / total)
             captions.append({"text": highlight(chunk), "start": round(a, 3), "end": round(b, 3)})
     return captions
