@@ -2,6 +2,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 from paper import paper_texture
 import os
+import zlib
 from pathlib import Path
 
 def _font(name):
@@ -31,7 +32,7 @@ def paper_label(text, size=46, pad_x=30, pad_y=14, fill=(238,226,196), ink=(70,4
     tw=tmp.textlength(text, font=f)
     asc,desc=f.getmetrics()
     w=int(tw+pad_x*2); h=int(asc+desc+pad_y*2)
-    lab=paper_texture(h,w,fill,seed=hash(text)%1000,strength=0.08,stains=0.05).convert("RGBA")
+    lab=paper_texture(h,w,fill,seed=zlib.crc32(text.encode("utf-8")) % 1000,strength=0.08,stains=0.05).convert("RGBA")
     d=ImageDraw.Draw(lab)
     d.rounded_rectangle([3,3,w-4,h-4], radius=10, outline=border+(255,), width=3)
     d.text((pad_x, pad_y), text, font=f, fill=ink+(255,))

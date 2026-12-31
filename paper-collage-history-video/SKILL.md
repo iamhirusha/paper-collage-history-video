@@ -47,6 +47,10 @@ Show the script if the person asked to review it. If they said to just make the 
 
 - Voice: Kokoro `am_michael`, speed `0.95`, clear pace. Do not speed it up.
 - `python scripts/voice.py script.txt voice.wav voice_timing.json`
+- `voice.py` writes the start and end of each line and converts numbers for speech, including years and dates. Four-digit numbers from 1100 to 2099 are usually read as years; use a comma, as in `1,342`, to read one as a quantity.
+- `python scripts/make_captions.py voice_timing.json captions.json`
+  - Splits each line into short phrases, usually 3 to 7 words, and marks one gold keyword with asterisks. Review the result and change the keywords if needed.
+  - Timing within each line is estimated by distributing words proportionally. A line shorter than 3 words stays as one caption.
 - Keep the phrase timings. Every entrance is placed on the words it illustrates.
 - Burn captions. Do not leave the video without them.
 
@@ -102,7 +106,8 @@ Captions:
 - Short phrases, usually 3 to 7 words, timed to the narration.
 - White serif, with one gold italic keyword. Mark that keyword with `*asterisks*`.
 - Centered horizontally, **vertical center at y=1460** of 1920. Do not place them near the bottom edge, where the app interface covers them.
-- Use `draw_caption` from `scripts/captions.py`.
+- Use `draw_caption` from `scripts/captions.py`. Load the generated file with `load_captions("captions.json")` and find the caption for a frame with `caption_at(caps, t)`.
+- Source Serif Pro Regular, Bold, and Italic are bundled in `assets/fonts`, along with their license.
 
 Render frames to `frames/%05d.jpg`. If you change the layout, render into a new folder. Do not reuse old frames.
 
@@ -112,7 +117,22 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
 - Voiceover at **100%**, its full recorded level.
 - Animation sounds at **70%** of the voice. These are the whooshes, pops, paper hits, and splashes on the moves.
 - Put a short sound on entrances and transitions. Do not use a game-like reveal sting.
-- Build `sfx.wav` on the same timeline as the voice, then:
+- Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds are `pop`, `splash`, `whoosh`, and `woodhit` in `assets/sfx`:
+
+  ```json
+  [
+    {"time": 0.4, "sound": "whoosh"},
+    {"time": 2.1, "sound": "pop"},
+    {"time": 3.5, "sound": "woodhit"},
+    {"time": 4.2, "sound": "splash"}
+  ]
+  ```
+
+- Build `sfx.wav` on the same timeline as the voice, with the same length:
+  `python scripts/build_sfx.py voice.wav sfx_timeline.json sfx.wav`
+  - Instead of a sound timeline, you can pass `voice_timing.json` or `captions.json` to place a whoosh at the start of every line or caption.
+  - Without a timeline, `python scripts/build_sfx.py voice.wav sfx.wav` uses `voice_timing.json` beside the voice file, or else in the current directory. Use `[]` as the timeline for a silent effects track.
+- Then mix:
   `python scripts/mix.py voice.wav sfx.wav mix.wav 0.70`
 - `scripts/make_sfx.py` can write simple whoosh, pop, wood-hit, and splash sounds if no sound library is available.
 
@@ -134,10 +154,8 @@ Check before delivering:
 Every finished video also gets three publishing files. Make them after the picture and audio are checked.
 
 1. **Post caption** (`caption.txt`). The short text that goes with the reel on Instagram, TikTok, Facebook, or YouTube Shorts.
-   - First line is the hook, the same strange fact the video opens on.
-   - Then one or two sentences with the payoff.
-   - End with 3 to 5 relevant hashtags. No call to action unless asked.
-   - Keep it short enough to read without expanding, about 2 to 4 lines plus hashtags.
+   - Write one short line, a few words, clear and sweet. No hashtags unless asked.
+   - Example: They threw the tea into the harbor.
 
 2. **Description** (`description.txt`). A fuller summary for YouTube or a post that needs more context.
    - 120 to 220 words.
@@ -148,7 +166,7 @@ Every finished video also gets three publishing files. Make them after the pictu
 3. **Thumbnail** (`thumbnail.jpg`), 1080×1920.
    - Use a strong frame from the video, with the burned-in narration caption removed. Render that moment again without captions if needed.
    - Show the hero subject clearly: the ship, the object, the place.
-   - Add a paper card with 2 to 4 huge words, the topic name or the hook. Use a heavy font such as Anton. Dark brown and red-brown text on a cream paper card, with a thin brown border and a soft shadow.
+   - Add a paper card with 2 to 4 huge words, the topic name or the hook. Use the bundled heavy font `assets/fonts/Anton-Regular.ttf`. Dark brown and red-brown text on a cream paper card, with a thin brown border and a soft shadow.
    - Put the card in the upper third, not over the main subject, and keep it inside the center so a profile grid crop does not cut the words.
    - No channel logo, no top bar, no border around the whole image.
    - Check the thumbnail at phone size. The words must be readable.

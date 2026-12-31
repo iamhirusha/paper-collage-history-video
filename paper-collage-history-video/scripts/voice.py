@@ -8,22 +8,174 @@ script.txt: one spoken line per paragraph/line.
 Requires: kokoro-onnx, soundfile, numpy, and Kokoro model files.
 Set KOKORO_MODEL and KOKORO_VOICES, or place them in ./models/.
 """
-import json, os, sys
+import json, os, re, sys
 from pathlib import Path
 import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-def spoken(t):
-    repl = {
-        "342": "three hundred and forty-two",
-        "1773": "seventeen seventy-three",
-        "1774": "seventeen seventy-four",
-        "December 16": "December sixteenth",
+ONES = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+    "sixteen", "seventeen", "eighteen", "nineteen",
+]
+TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+SCALES = [(10**12, "trillion"), (10**9, "billion"), (10**6, "million"), (1000, "thousand")]
+
+def cardinal(n):
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        tens, ones = divmod(n, 10)
+        return TENS[tens] + ("-" + ONES[ones] if ones else "")
+    if n < 1000:
+        hundreds, rest = divmod(n, 100)
+        return ONES[hundreds] + " hundred" + (" and " + cardinal(rest) if rest else "")
+    for value, name in SCALES:
+        if n >= value:
+            count, rest = divmod(n, value)
+            result = cardinal(count) + " " + name
+            if rest:
+                result += (" and " if rest < 100 else " ") + cardinal(rest)
+            return result
+    raise ValueError(n)
+
+def ordinal(n):
+    words = cardinal(n)
+    m = re.search(r"[a-z]+$", words)
+    last = m.group()
+    irregular = {
+        "one": "first", "two": "second", "three": "third", "five": "fifth",
+        "eight": "eighth", "nine": "ninth", "twelve": "twelfth",
     }
-    for a, b in repl.items():
-        t = t.replace(a, b)
-    return t
+    if last in irregular:
+        last = irregular[last]
+    elif last.endswith("y"):
+        last = last[:-1] + "ieth"
+    else:
+        last += "th"
+    return words[:m.start()] + last
+
+def year_words(n):
+    if 2000 <= n <= 2009 or not 1000 <= n <= 9999:
+        return cardinal(n)
+    first, last = divmod(n, 100)
+    if last == 0:
+        return cardinal(first) + " hundred"
+    if last < 10:
+        return cardinal(first) + " oh " + cardinal(last)
+    return cardinal(first) + " " + cardinal(last)
+
+MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+NUM = r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+
+NUMBER_RE = re.compile(
+    rf"(?<![\w$£€])(?<!\d[.,])(?:"
+    rf"(?P<month>{MONTH})\s+(?P<day>\d{{1,2}})(?:st|nd|rd|th)?"
+    rf"|(?P<day2>\d{{1,2}})(?:st|nd|rd|th)?(?P<of>\s+of)?\s+(?P<month2>{MONTH})"
+    rf"|(?P<sign>[-−])?(?P<currency>[$£€])?(?P<num>{NUM})"
+    rf"(?P<suffix>st|nd|rd|th|'s|’s|s|%)?"
+    rf")(?!\w)"
+)
+
+QUANTITY_WORDS = set("""
+people persons men women children soldiers troops workers inhabitants residents
+citizens villagers prisoners slaves dollars pounds euros francs cents rupees
+miles kilometers kilometres meters metres feet inches yards tons tonnes kilograms
+kilos grams ounces gallons liters litres acres chests barrels crates ships boats
+horses houses buildings books pages copies years months weeks days hours minutes
+seconds pieces items blocks deaths casualties coins
+hundred thousand million billion trillion
+""".split())
+YEAR_CONTEXT = re.compile(
+    r"(?:\b(?:in|since|until|till|during|year|circa|AD|C\.?E\.?|before|after|by|from)"
+    r"|\b(?:" + MONTH + r")(?:\s+\d{1,2}(?:st|nd|rd|th)?)?,?"
+    r")\s*$", re.IGNORECASE
+)
+
+def digits(s):
+    return " ".join(ONES[int(c)] for c in s)
+
+def number_words(s):
+    whole, dot, fraction = s.partition(".")
+    plain = whole.replace(",", "")
+    if len(plain) > 15 or (len(plain) > 1 and plain.startswith("0")):
+        words = digits(plain)
+    else:
+        words = cardinal(int(plain))
+    if dot:
+        words += " point " + digits(fraction)
+    return words
+
+def plural(words):
+    if words.endswith("y"):
+        return words[:-1] + "ies"
+    if words.endswith(("s", "x", "ch", "sh")):
+        return words + "es"
+    return words + "s"
+
+def spoken(t):
+    def replace(m):
+        if m.group("month"):
+            day = int(m.group("day"))
+            if 1 <= day <= 31:
+                return m.group("month") + " " + ordinal(day)
+            return m.group("month") + " " + cardinal(day)
+        if m.group("month2"):
+            day = int(m.group("day2"))
+            if 1 <= day <= 31:
+                prefix = "" if re.search(r"\bthe\s+$", t[:m.start()], re.IGNORECASE) else "the "
+                return prefix + ordinal(day) + " of " + m.group("month2")
+            return cardinal(day) + (m.group("of") or "") + " " + m.group("month2")
+
+        sign = m.group("sign") or ""
+        currency = m.group("currency") or ""
+        num = m.group("num")
+        suffix = m.group("suffix") or ""
+        before, after = t[:m.start()], t[m.end():]
+
+        # A sign between two numbers is a range separator, as in 1806-1833.
+        is_range = bool(sign and re.search(r"\d$", before))
+
+        integer = "." not in num and "," not in num
+        value = int(num) if integer and len(num) <= 15 else None
+        explicit_year = bool(YEAR_CONTEXT.search(before)) or bool(
+            re.match(r"\s+(?:AD|BC|BCE|CE)\b", after)
+        ) or bool(re.search(r"\b(?:in|since|until|from|year)\s+\d{4}\s*[-–—]\s*$", before, re.I))
+        next_word = re.match(r"\s+([A-Za-z]+)", after)
+        quantity = bool(next_word and next_word.group(1).lower() in QUANTITY_WORDS)
+        is_year = (
+            value is not None and len(num) == 4 and not currency
+            and 1100 <= value <= 2099
+            and (explicit_year or not quantity)
+        )
+
+        words = year_words(value) if is_year and suffix in ("", "s", "'s", "’s") else number_words(num)
+        unit = ""
+        if suffix in ("st", "nd", "rd", "th"):
+            if value is not None:
+                words = ordinal(value)
+        elif suffix in ("s", "'s", "’s"):
+            words = plural(words)
+        elif suffix == "%":
+            unit = " percent"
+
+        if currency:
+            singular, many = {"$": ("dollar", "dollars"), "£": ("pound", "pounds"), "€": ("euro", "euros")}[currency]
+            unit = " " + (singular if num == "1" else many)
+        prefix = ""
+        if sign:
+            prefix = "-" if is_range or re.search(r"\w$", before) else "minus "
+        return prefix + words + unit
+
+    # Put currency units after scale words: "$2 million" -> "two million dollars".
+    t = re.sub(
+        r"(?<!\w)([$£€])(" + NUM + r")\s+(hundred|thousand|million|billion|trillion)\b",
+        lambda m: m.group(2) + " " + m.group(3) + " " + {"$": "dollars", "£": "pounds", "€": "euros"}[m.group(1)],
+        t, flags=re.I,
+    )
+
+    return NUMBER_RE.sub(replace, t)
 
 def trim(a, sr):
     hop = int(sr * 0.01)

@@ -32,18 +32,21 @@ def main():
     s = load(sfx_p)
     n = min(len(v), len(s))
     v, s = v[:n], s[:n]
-    vf, sf_ = frames(v), frames(s)
-    vr = np.sqrt(np.mean(vf ** 2, axis=1))
-    sr = np.sqrt(np.mean(sf_ ** 2, axis=1))
-    voice_only = (vr > 0.04) & (sr < 0.01)
-    sfx_only = (sr > 0.02) & (vr < 0.015)
-    if voice_only.sum() < 3 or sfx_only.sum() < 3:
-        # fall back to active loudness of each stem
-        voice_level = rms(vf[vr > np.percentile(vr, 60)])
-        sfx_level = rms(sf_[sr > np.percentile(sr, 60)])
+    if np.any(s):
+        vf, sf_ = frames(v), frames(s)
+        vr = np.sqrt(np.mean(vf ** 2, axis=1))
+        sr = np.sqrt(np.mean(sf_ ** 2, axis=1))
+        voice_only = (vr > 0.04) & (sr < 0.01)
+        sfx_only = (sr > 0.02) & (vr < 0.015)
+        if voice_only.sum() < 3 or sfx_only.sum() < 3:
+            # fall back to active loudness of each stem
+            voice_level = rms(vf[vr > np.percentile(vr, 60)])
+            sfx_level = rms(sf_[sr > np.percentile(sr, 60)])
+        else:
+            voice_level = rms(vf[voice_only])
+            sfx_level = rms(sf_[sfx_only])
     else:
-        voice_level = rms(vf[voice_only])
-        sfx_level = rms(sf_[sfx_only])
+        voice_level = sfx_level = 0.0
     gv = 1.0
     # keep voice at its recorded level, treated as 100%
     gs = target * voice_level / max(sfx_level, 1e-9)
