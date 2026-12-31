@@ -129,7 +129,31 @@ Check before delivering:
 - Voice is easy to hear. Animation sounds are quieter than the voice, about 70%. No music unless requested.
 - Watch or sample the whole length, including transitions.
 
-Deliver the MP4. Say what topic it covers and note any scene that still looks weaker than the rest.
+## Caption, description, and thumbnail
+
+Every finished video also gets three publishing files. Make them after the picture and audio are checked.
+
+1. **Post caption** (`caption.txt`). The short text that goes with the reel on Instagram, TikTok, Facebook, or YouTube Shorts.
+   - First line is the hook, the same strange fact the video opens on.
+   - Then one or two sentences with the payoff.
+   - End with 3 to 5 relevant hashtags. No call to action unless asked.
+   - Keep it short enough to read without expanding, about 2 to 4 lines plus hashtags.
+
+2. **Description** (`description.txt`). A fuller summary for YouTube or a post that needs more context.
+   - 120 to 220 words.
+   - Tell the story in order: setup, cause, event, consequence.
+   - Use only facts that are in the script or that you checked.
+   - Plain sentences. No hashtags required.
+
+3. **Thumbnail** (`thumbnail.jpg`), 1080×1920.
+   - Use a strong frame from the video, with the burned-in narration caption removed. Render that moment again without captions if needed.
+   - Show the hero subject clearly: the ship, the object, the place.
+   - Add a paper card with 2 to 4 huge words, the topic name or the hook. Use a heavy font such as Anton. Dark brown and red-brown text on a cream paper card, with a thin brown border and a soft shadow.
+   - Put the card in the upper third, not over the main subject, and keep it inside the center so a profile grid crop does not cut the words.
+   - No channel logo, no top bar, no border around the whole image.
+   - Check the thumbnail at phone size. The words must be readable.
+
+Deliver the MP4 together with the caption, the description, and the thumbnail. Say what topic it covers and note any scene that still looks weaker than the rest.
 
 ## Do not
 
