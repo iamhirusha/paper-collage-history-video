@@ -89,6 +89,7 @@ def main():
     out, masthead = sys.argv[1], sys.argv[2]
     date = sys.argv[3] if len(sys.argv) > 3 else ""
     passage = [s.strip() for s in sys.argv[4].split("|")] if len(sys.argv) > 4 else []
+    Path(out).expanduser().parent.mkdir(parents=True, exist_ok=True)
     newspaper(masthead, date, passage).save(out)
     print(out)
 

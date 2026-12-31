@@ -30,6 +30,12 @@ def cutout(src, dst, tol=34, border=12, upscale=2, keep_holes=False, extra_bg=No
     alpha = Image.fromarray((fg*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
     rgba = im.convert("RGBA"); rgba.putalpha(alpha)
     if border>0:
+        # Transparent padding so a piece that touches the image edge still gets a rim there.
+        pad = int(border*upscale*2) + 4
+        padded = Image.new("RGBA", (rgba.width+2*pad, rgba.height+2*pad), (0,0,0,0))
+        padded.paste(rgba, (pad, pad))
+        rgba = padded
+        alpha = rgba.getchannel("A")
         m = np.asarray(alpha)>128
         b = border*upscale
         dil = ndimage.distance_transform_edt(~m) <= b
@@ -40,7 +46,7 @@ def cutout(src, dst, tol=34, border=12, upscale=2, keep_holes=False, extra_bg=No
         dil = dist_out <= (b + nz*1.6*upscale)
         dil |= m
         rim = Image.fromarray((dil*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.9))
-        cream = Image.new("RGBA", im.size, (243,234,210,255)); cream.putalpha(rim)
+        cream = Image.new("RGBA", rgba.size, (243,234,210,255)); cream.putalpha(rim)
         out = Image.alpha_composite(cream, rgba)
     else:
         out = rgba

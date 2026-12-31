@@ -9,7 +9,8 @@ Usage:
   python stickers.py cut_dir/ sticker_dir/        (every PNG in the folder)
 
 The rim is cream (243, 234, 210), about 14 px wide at the source size, with a
-slightly uneven hand-cut edge. Small stray fragments are dropped. The result is
+slightly uneven hand-cut edge. Transparent padding is added first, so a piece
+that touches the edge of its image still gets a rim on every side. Small stray fragments are dropped. The result is
 cropped to the sticker.
 
 Use it on pieces that do not already have a cream rim. Running it on a sticker
@@ -30,6 +31,11 @@ def cream_rim(im, border=14, upscale=2, crop=True, color=CREAM, seed=5, min_frac
     im = im.convert("RGBA")
     if upscale > 1:
         im = im.resize((im.width * upscale, im.height * upscale), Image.LANCZOS)
+    # Transparent padding so a piece that touches the image edge still gets a rim there.
+    pad = int(round(border * upscale * 2)) + 4
+    padded = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    padded.paste(im, (pad, pad))
+    im = padded
     a = np.asarray(im.getchannel("A"))
     m = a > 100
     if not m.any():
@@ -65,7 +71,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     ap.add_argument("src")
     ap.add_argument("dst")
-    ap.add_argument("--border", type=int, default=14, help="rim width in source pixels (default 14)")
+    ap.add_argument("--border", type=int, default=14, help="rim width in pixels of the input image (default 14)")
     ap.add_argument("--no-upscale", action="store_true", help="do not enlarge the piece 2x first")
     args = ap.parse_args()
     up = 1 if args.no_upscale else 2

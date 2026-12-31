@@ -4,10 +4,15 @@
 Usage:
   python make_captions.py voice_timing.json captions.json
 
-Phrase times are proportional to letter and digit count within each existing narration line.
+Phrase times are proportional to the number of letters in the spoken form of each
+phrase, so "1773" (read "seventeen seventy-three") gets the time it takes to say.
+The displayed caption text stays as written.
 """
 import json, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from numbers_spoken import spoken  # noqa: E402
 
 STOP = set("""
 a an the and or but nor so yet for of to in on at by from with into onto over
@@ -91,7 +96,7 @@ def make_captions(timing):
     captions = []
     for line in lines:
         chunks = split_line(line["text"])
-        weights = [sum(ch.isalnum() for word in c for ch in word) for c in chunks]
+        weights = [sum(ch.isalpha() for ch in spoken(" ".join(c).replace("*", ""))) for c in chunks]
         if chunks and not sum(weights):
             weights = [len(c) for c in chunks]
         total = sum(weights)

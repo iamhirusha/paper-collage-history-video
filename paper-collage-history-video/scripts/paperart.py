@@ -119,11 +119,14 @@ def brick_building(w=360, h=420, seed=1, wall=(158,70,48), roof=(92,52,38), floo
         rd.polygon([(0,roof_h+6),(W//2,0),(W,roof_h+6)], fill=255)
     else:
         rd.polygon([(0,roof_h+6),(int(W*0.12),int(roof_h*0.25)),(int(W*0.88),int(roof_h*0.25)),(W,roof_h+6)], fill=255)
-    rooftex.putalpha(rmask)
-    rd2=ImageDraw.Draw(rooftex)
-    # roof tile lines
+    # roof tile lines, clipped to the roof shape so they do not run past the edges
+    lines=Image.new("RGBA",(W,H),(0,0,0,0))
+    rd2=ImageDraw.Draw(lines)
     for y in range(int(roof_h*0.3), roof_h+6, int(12*S)):
         rd2.line([0,y,W,y], fill=tuple(int(c*0.75) for c in roof)+(200,), width=2)
+    lines.putalpha(Image.fromarray(np.minimum(np.asarray(lines.getchannel("A")), np.asarray(rmask)).astype(np.uint8)))
+    rooftex.putalpha(rmask)
+    rooftex.alpha_composite(lines)
     img.alpha_composite(rooftex)
     # chimneys
     for c in range(chimneys):

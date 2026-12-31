@@ -51,6 +51,7 @@ def fit_background(src, dst=None, tint=True):
     if tint:
         im = tint_scene(im)
     if dst:
+        _ensure_parent(dst)
         im.save(dst)
     return im
 
@@ -113,6 +114,12 @@ def paper_grade(canvas, sat=0.82, warm=0.03, blue_cut=0.06, lift=4, grain=0.045,
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 
 
+def _ensure_parent(path):
+    parent = __import__("pathlib").Path(path).expanduser().parent
+    if str(parent):
+        parent.mkdir(parents=True, exist_ok=True)
+
+
 def main():
     args = sys.argv[1:]
     if len(args) >= 3 and args[0] == "fit":
@@ -124,8 +131,10 @@ def main():
             base = tuple(int(v) for v in args[args.index("--base") + 1].split(","))
         if "--seed" in args:
             seed = int(args[args.index("--seed") + 1])
+        _ensure_parent(args[1])
         book_paper(base=base, seed=seed).save(args[1])
     elif len(args) >= 3 and args[0] == "grade":
+        _ensure_parent(args[2])
         paper_grade(Image.open(args[1])).convert("RGB").save(args[2])
     else:
         raise SystemExit(__doc__.strip())

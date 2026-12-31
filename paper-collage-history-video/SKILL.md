@@ -51,7 +51,7 @@ Show the script if the person asked to review it. If they said to just make the 
 - `python scripts/make_captions.py voice_timing.json captions.json`
   - Splits each line into short phrases, usually 3 to 7 words, and marks one gold keyword with asterisks. Review the result and change the keywords if needed.
   - Also check how each phrase will wrap on screen. A phrase that is a little too wide for one line should stay one line at a slightly smaller size, and a phrase on two lines must not leave one word alone on a line. `draw_caption` handles this, but rewrite a phrase that still wraps badly.
-  - Timing within each line is estimated from the number of letters and digits in each phrase. A line shorter than 3 words stays as one caption.
+  - Timing within each line is estimated from the number of letters in the spoken form of each phrase, so a year such as 1773, read as "seventeen seventy-three", gets the time it takes to say. The caption still shows the written text. A line shorter than 3 words stays as one caption.
 - Keep the phrase timings. Every entrance is placed on the words it illustrates.
 - Burn captions. Do not leave the video without them.
 
@@ -63,6 +63,7 @@ Canvas: **1080×1920, 9:16, 30 fps**. The scene fills the frame edge to edge.
 - **No frame.** No border, no colored margin, no strip of empty background along the top, bottom, left, or right. Ground, water, map, or sky must reach the edges. If a paper layer has a transparent edge, extend that layer so the gap is covered.
 - Paper-collage look: a vintage illustrated book or scrapbook, not a flat cartoon. Figures and props look like printed illustrations cut from an old book and stuck on as stickers: a cream paper rim about 12 to 14 px wide with a slightly uneven hand-cut edge, and a soft warm-brown shadow down and to the right.
 - Backgrounds are full-bleed painted vintage illustrations of the place: a harbor, a winter lake, the open sea, a waterfront, the inside of a ship, with the sky, clouds, water, trees, and distant buildings painted into the plate in watercolor and ink on aged paper. Each scene gets its own painted place. Do not use a flat solid color field, a plain paper wash as the main background, simple geometric clouds, or clip-art shapes. Use aged book paper (`book_paper` in `scripts/aged.py`) only where the story calls for a page, such as under a document.
+- The 12 to 14 px rim is the width on screen, after the sticker is scaled for the scene. `--border` is measured in pixels of the input image, so choose it from the scale the sticker will be drawn at: `--border` = wanted on-screen rim / (sticker width on screen / input image width). For example, if a 600 px wide input is drawn 300 px wide on screen, the scale is 0.5, so use `--border 26` for a rim of about 13 px. If the sticker is drawn larger than its input, use a smaller `--border`. Check the result on screen, not in the saved PNG.
 - A map scene uses an aged map plate: a deep teal paper ocean and tan paper continents with a thin cream rim and a soft shadow, full bleed.
 - Palette is muted and vintage: warm browns, faded reds, dusty blues, cream. Avoid bright poster colors and plastic-looking ice or water.
 - Scrapbook details are welcome when they belong to the story: torn paper edges, a newspaper clipping, a small label, a stamp. Keep them as paper pieces, not decoration piled on for its own sake.
@@ -136,7 +137,7 @@ Use `scripts/engine.py` for easing, paste, shadow, slide, drop, pop, and idle mo
 
 Write a scene function per beat. Composite in painter's order. Typical timing inside a scene: the background is already there, then pieces arrive one after another about 0.3 to 0.8 seconds apart, each move lasting about 0.5 to 0.9 seconds, with labels popping on the words they name. Figures and ships keep a small idle bob.
 
-Scene changes use the object wipe from `scripts/transitions.py`: `wipe_windows(scene_starts)`, `scene_under_wipe(...)` to pick the scene, and `wipe_pose(...)` for the object. Make the object tall enough to hide the cut (`wipe_scale`). The wipe lasts about 0.32 seconds and must not stop over the subject. Put a whoosh on each wipe.
+Scene changes use the object wipe from `scripts/transitions.py`: `wipe_windows(scene_starts)`, `scene_under_wipe(...)` to pick the scene, and `x, y, rot, scale = wipe_pose(w, hero)` for the object, passing the same sprite you paste. `wipe_pose` scales the object so it covers the full width and height of the frame, whatever its shape, and starts and ends its path fully off screen, so it never pops in or out. The wipe lasts about 0.32 seconds and must not stop over the subject. Put a whoosh on each wipe.
 
 After the scene and the wipe are drawn, apply the paper grade, then draw the caption:
 
