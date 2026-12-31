@@ -104,7 +104,7 @@ Write a scene function per beat. Composite in painter's order. After the scene i
 Captions:
 
 - Short phrases, usually 3 to 7 words, timed to the narration.
-- White serif, with one gold italic keyword. Mark that keyword with `*asterisks*`.
+- Bold white serif, with one gold italic keyword, and a thick black outline so the words stay clear on snow, water, and busy collage. Mark that keyword with `*asterisks*`.
 - Centered horizontally, **vertical center at y=1460** of 1920. Do not place them near the bottom edge, where the app interface covers them.
 - Use `draw_caption` from `scripts/captions.py`. Load the generated file with `load_captions("captions.json")` and find the caption for a frame with `caption_at(caps, t)`.
 - Source Serif Pro Regular, Bold, and Italic are bundled in `assets/fonts`, along with their license.

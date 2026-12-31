@@ -10,10 +10,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1080, 1920
 CY = 1460
-SIZE = 64
+SIZE = 72
 
 def font_path(italic=False):
-    name = "SourceSerifPro-It.ttf" if italic else "SourceSerifPro-Regular.ttf"
+    name = "SourceSerifPro-It.ttf" if italic else "SourceSerifPro-Bold.ttf"
     roots = [
         Path(__file__).resolve().parent.parent / "assets" / "fonts",
         Path("/usr/share/fonts/truetype/sand-box/custom/Source Serif Pro"),
@@ -55,7 +55,7 @@ def draw_caption(canvas, text, cy=CY, size=SIZE, max_width=960):
                 add = ww
             lines[-1].append((w, g))
             cur += add
-        if len(lines) <= 2 or sz < 44:
+        if len(lines) <= 2 or sz < 52:
             break
         sz -= 4
     lh = int(sz * 1.22)
@@ -72,11 +72,11 @@ def draw_caption(canvas, text, cy=CY, size=SIZE, max_width=960):
         y = y0 + li * lh
         for (w, g), ww in zip(line, widths):
             f = face(g, sz)
-            col = (232, 184, 75, 255) if g else (250, 246, 236, 255)
-            ds.text((x + 3, y + 5), w, font=f, fill=(0, 0, 0, 170))
-            d.text((x, y), w, font=f, fill=col, stroke_width=2, stroke_fill=(40, 24, 12, 150))
+            col = (255, 214, 90, 255) if g else (255, 255, 255, 255)
+            ds.text((x + 2, y + 5), w, font=f, fill=(0, 0, 0, 230), stroke_width=5, stroke_fill=(0, 0, 0, 230))
+            d.text((x, y), w, font=f, fill=col, stroke_width=5, stroke_fill=(0, 0, 0, 255))
             x += ww + space
-    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(5)))
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(3)))
     canvas.alpha_composite(layer)
 
 def caption_at(caps, t):
