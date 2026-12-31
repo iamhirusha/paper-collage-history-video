@@ -60,7 +60,11 @@ Canvas: **1080×1920, 9:16, 30 fps**. The scene fills the frame edge to edge.
 
 - **No top bar.** No title strip, no channel name, no category label.
 - **No frame.** No border, no colored margin, no strip of empty background along the top, bottom, left, or right. Ground, water, map, or sky must reach the edges. If a paper layer has a transparent edge, extend that layer so the gap is covered.
-- Paper-collage look: visible paper grain, cream cut-paper rim around figures and props, soft shadow under each piece, flat illustrated color, not photoreal.
+- Paper-collage look: an old book page or scrapbook, not a flat cartoon. Visible aged paper grain, stains, and fiber. Figures and props look like printed illustrations cut from a book and stuck on as stickers: cream paper rim, soft shadow, slight uneven cut edge.
+- Backgrounds are aged paper, painted paper, wood, cloth, or a printed scene with depth and texture. Do not use a flat solid color field, simple geometric clouds, or clip-art shapes.
+- Palette is muted and vintage: warm browns, faded reds, dusty blues, cream. Avoid bright poster colors and plastic-looking ice or water.
+- Scrapbook details are welcome when they belong to the story: torn paper edges, a newspaper clipping, a small label, a stamp. Keep them as paper pieces, not decoration piled on for its own sake.
+- Reject a piece if it looks like a simple cartoon, a vector icon, or a children's sticker sheet. Redraw it as a detailed vintage illustration before animating.
 - Build each scene from layers, back to front: full-bleed paper background, rear scenery, main subject, secondary figures, foreground ground or water, labels.
 - Pieces keep the same drawing while they move. Do not regenerate a piece mid-move.
 - Reuse the hero object across scenes when the story has one, such as a tea chest, a ship, or a tool.
