@@ -37,27 +37,87 @@ def parse_markup(text):
                 words.append((w, gold))
     return words
 
-def draw_caption(canvas, text, cy=CY, size=SIZE, max_width=960):
+def _wrap(words, sz, max_width, face):
+    lines = [[]]
+    cur = 0
+    space = face(False, sz).getlength(" ")
+    for w, g in words:
+        ww = face(g, sz).getlength(w)
+        add = ww if not lines[-1] else space + ww
+        if cur + add > max_width and lines[-1]:
+            lines.append([])
+            cur = 0
+            add = ww
+        lines[-1].append((w, g))
+        cur += add
+    return lines
+
+
+def _line_width(line, sz, face):
+    space = face(False, sz).getlength(" ")
+    return sum(face(g, sz).getlength(w) for w, g in line) + space * (len(line) - 1)
+
+
+def _has_orphan(lines):
+    return len(lines) > 1 and any(len(line) == 1 for line in lines)
+
+
+def _balance(words, sz, max_width, face):
+    """Split into two lines of similar width, never leaving one word alone."""
+    best = None
+    for k in range(1, len(words)):
+        a, b = words[:k], words[k:]
+        if len(words) >= 3 and (len(a) == 1 or len(b) == 1):
+            continue
+        wa, wb = _line_width(a, sz, face), _line_width(b, sz, face)
+        if wa > max_width or wb > max_width:
+            continue
+        score = abs(wa - wb)
+        if best is None or score < best[0]:
+            best = (score, [a, b])
+    return best[1] if best else None
+
+
+def layout_caption(text, size=SIZE, max_width=960):
+    """Choose the font size and line breaks for a caption.
+
+    Returns (size, lines), where each line is a list of (word, gold) pairs.
+    A caption is kept on one line when it fits at a slightly smaller size, and a
+    two-line caption is balanced so that no line holds a single word.
+    """
     words = parse_markup(text)
+
     def face(gold, sz):
         return ImageFont.truetype(font_path(gold), sz)
+
     sz = size
-    while True:
-        lines = [[]]
-        cur = 0
-        space = face(False, sz).getlength(" ")
-        for w, g in words:
-            ww = face(g, sz).getlength(w)
-            add = ww if not lines[-1] else space + ww
-            if cur + add > max_width and lines[-1]:
-                lines.append([])
-                cur = 0
-                add = ww
-            lines[-1].append((w, g))
-            cur += add
-        if len(lines) <= 2 or sz < 52:
-            break
+    lines = _wrap(words, sz, max_width, face)
+    # Prefer one line: shrink a little rather than push one word onto line two.
+    while len(lines) > 1 and sz > max(56, size - 12):
+        sz -= 2
+        lines = _wrap(words, sz, max_width, face)
+    if len(lines) == 1:
+        return sz, lines
+    sz = size
+    lines = _wrap(words, sz, max_width, face)
+    while len(lines) > 2 and sz > 52:
         sz -= 4
+        lines = _wrap(words, sz, max_width, face)
+    if len(lines) == 2 and _has_orphan(lines):
+        balanced = _balance(words, sz, max_width, face)
+        while balanced is None and sz > 44:
+            sz -= 2
+            balanced = _balance(words, sz, max_width, face)
+        if balanced:
+            lines = balanced
+    return sz, lines
+
+
+def draw_caption(canvas, text, cy=CY, size=SIZE, max_width=960):
+    def face(gold, sz):
+        return ImageFont.truetype(font_path(gold), sz)
+
+    sz, lines = layout_caption(text, size, max_width)
     lh = int(sz * 1.22)
     y0 = cy - (lh * len(lines)) / 2
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
@@ -78,6 +138,7 @@ def draw_caption(canvas, text, cy=CY, size=SIZE, max_width=960):
             x += ww + space
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(3)))
     canvas.alpha_composite(layer)
+
 
 def caption_at(caps, t):
     for c in caps:

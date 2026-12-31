@@ -12,7 +12,7 @@ Any agent can follow this file. The helper scripts sit in `scripts/`.
 ## Start of every job
 
 1. If the person has not named a topic, ask one question: **What topic do you want the video about?** Do not start generating until they answer, unless they already asked for suggestions.
-2. If they ask for suggestions, give 8 to 12 ideas before making anything. Cover the kinds of topics this style suits: a turning point in history, a famous event, how something was built or moved, a vehicle, a meal, a city. Each idea is one line: the topic, plus the question the video answers. Then ask which one to make.
+2. If they ask for suggestions, give 8 to 12 ideas before making anything. Cover the kinds of topics this style suits: a turning point in history, a famous event, how something was built or moved, a vehicle, a meal, a city. Each idea is one line: the topic, the question the video answers, and a good hook, the first sentence that drops the viewer into the situation. Then ask which one to make.
 3. If they name a topic, confirm it in one line and continue. Do not split the story into episodes or "part 2".
 4. Do not copy another channel's name, logo, or top bar.
 
@@ -50,6 +50,7 @@ Show the script if the person asked to review it. If they said to just make the 
 - `voice.py` writes the start and end of each line and converts numbers for speech, including years, dates, times, prices, and fractions. Four-digit numbers from 1000 to 2099 are usually read as years; use a comma, as in `1,342`, to read one as a quantity.
 - `python scripts/make_captions.py voice_timing.json captions.json`
   - Splits each line into short phrases, usually 3 to 7 words, and marks one gold keyword with asterisks. Review the result and change the keywords if needed.
+  - Also check how each phrase will wrap on screen. A phrase that is a little too wide for one line should stay one line at a slightly smaller size, and a phrase on two lines must not leave one word alone on a line. `draw_caption` handles this, but rewrite a phrase that still wraps badly.
   - Timing within each line is estimated from the number of letters and digits in each phrase. A line shorter than 3 words stays as one caption.
 - Keep the phrase timings. Every entrance is placed on the words it illustrates.
 - Burn captions. Do not leave the video without them.
@@ -60,11 +61,15 @@ Canvas: **1080×1920, 9:16, 30 fps**. The scene fills the frame edge to edge.
 
 - **No top bar.** No title strip, no channel name, no category label.
 - **No frame.** No border, no colored margin, no strip of empty background along the top, bottom, left, or right. Ground, water, map, or sky must reach the edges. If a paper layer has a transparent edge, extend that layer so the gap is covered.
-- Paper-collage look: an old book page or scrapbook, not a flat cartoon. Visible aged paper grain, stains, and fiber. Figures and props look like printed illustrations cut from a book and stuck on as stickers: cream paper rim, soft shadow, slight uneven cut edge.
-- Backgrounds are aged paper, painted paper, wood, cloth, or a printed scene with depth and texture. Do not use a flat solid color field, simple geometric clouds, or clip-art shapes.
+- Paper-collage look: a vintage illustrated book or scrapbook, not a flat cartoon. Figures and props look like printed illustrations cut from an old book and stuck on as stickers: a cream paper rim about 12 to 14 px wide with a slightly uneven hand-cut edge, and a soft warm-brown shadow down and to the right.
+- Backgrounds are full-bleed painted vintage illustrations of the place: a harbor, a winter lake, the open sea, a waterfront, the inside of a ship, with the sky, clouds, water, trees, and distant buildings painted into the plate in watercolor and ink on aged paper. Each scene gets its own painted place. Do not use a flat solid color field, a plain paper wash as the main background, simple geometric clouds, or clip-art shapes. Use aged book paper (`book_paper` in `scripts/aged.py`) only where the story calls for a page, such as under a document.
+- A map scene uses an aged map plate: a deep teal paper ocean and tan paper continents with a thin cream rim and a soft shadow, full bleed.
 - Palette is muted and vintage: warm browns, faded reds, dusty blues, cream. Avoid bright poster colors and plastic-looking ice or water.
 - Scrapbook details are welcome when they belong to the story: torn paper edges, a newspaper clipping, a small label, a stamp. Keep them as paper pieces, not decoration piled on for its own sake.
 - Reject a piece if it looks like a simple cartoon, a vector icon, or a children's sticker sheet. Redraw it as a detailed vintage illustration before animating.
+- When a scene shows several of the same kind of thing, such as three buildings, three houses, or two ships, make each one a different drawing. Do not paste copies of one sticker side by side.
+- Every piece sits where it belongs: a crate on the ground or a dock, a ship on the water, a person standing on the ground. Nothing floats in the sky or on the sea unless the story says so.
+- The picture matches the words. If the narration mentions a machine, a place, or a person at that moment, show it.
 - Build each scene from layers, back to front: full-bleed paper background, rear scenery, main subject, secondary figures, foreground ground or water, labels.
 - Pieces keep the same drawing while they move. Do not regenerate a piece mid-move.
 - Reuse the hero object across scenes when the story has one, such as a tea chest, a ship, or a tool.
@@ -76,34 +81,68 @@ Allowed moves, smooth and eased, with a slight overshoot and settle:
 - pop scale from small to full
 - stagger arrivals so pieces land one after another
 - map: pin drops, label pops, dotted route draws on, a ship or marker follows the route
-- transition: one object scales up until it covers the frame, the next scene is already underneath, then the object shrinks away
+- transition: the hero object, enlarged, sweeps across the frame from off the left edge to off the right edge in about 0.32 seconds. It covers the cut at the middle, and the next scene is already underneath for the second half. See `scripts/transitions.py`.
 - small idle bob or drift while a piece holds
 
 Not allowed as the main motion: whole-frame zoom, crossfade between finished posters, or a still held for more than about 3 seconds with nothing moving.
 
 ## Making the pieces
 
+Backgrounds first. Generate each scene's background as a full painted vintage illustration, portrait, with no text, no border, and no frame. Prompt shape:
+
+> Full bleed vintage book illustration of [place and year], painted aged paper, [sky and light], [water, land, distant buildings or trees], muted colors, soft watercolor and ink, paper grain, no text, no border, no frame.
+
+Then fit it to the frame:
+
+`python scripts/aged.py fit raw/bg_harbor.png paper/bg_harbor.png`
+
+This scales and crops the plate to 1080×1920 so it reaches every edge, and mutes and warms it slightly so all scenes share one palette. Backgrounds that already contain the place look richer than empty skies with separate scenery pasted on.
+
+Pieces:
+
 Prefer an image model that can return a transparent PNG, such as Google Flow or Gemini with an image model that supports transparency. Generate each person, ship, building, and prop **alone**, as a paper cut-out sticker, with no text in the image.
 
 Prompt shape:
 
-> A handcrafted paper cut-out sticker of [subject], illustrated collage, visible paper texture, cream paper border, isolated on a transparent background, no text, no frame.
+> A single isolated vintage printed book illustration of [subject], hand colored engraving or watercolor print, muted sepia and dusty colors, aged paper texture, ink linework, plain flat pale background, no text, no border.
 
 If the model cannot do transparency, generate the piece on a plain flat background and cut it out:
 
 `python scripts/cutout.py raw.png cut.png`
 
-Then check the PNG on a checkerboard. Reject leftover background, halos, and rectangular cards. A crowd must be separate people or a cut-out group with a paper rim, not a photo rectangle.
+A background remover also works for pieces on a busy or shaded background.
 
-Background plates are full 1080×1920 paper textures with no lettering. Make paper skies, walls, and water with `scripts/paper.py` and `scripts/paperart.py`. Add all words later as labels or captions.
+Every sticker needs the cream rim. `cutout.py` adds one. If a transparent piece has no rim, or a thin or broken one, add it:
 
-Labels are small paper cards: cream fill, brown serif text, thin border. Use `paper_label` in `scripts/labels.py`.
+`python scripts/stickers.py cut/person.png stickers/person.png`
+
+Pass a folder to do every PNG in it. Then check each sticker on a teal or dark background. Reject leftover background, halos, rectangular cards, and missing rims. A crowd must be separate people or a cut-out group with a paper rim, not a photo rectangle.
+
+If a generated prop or building comes out wrong, draw it instead as a vintage illustration with ink outlines, muted color, paper grain, and aging, then add the rim with `scripts/stickers.py`.
+
+Add all words later as labels or captions.
+
+Labels are small paper cards: cream textured fill, bold brown serif text, thin brown border, slightly tilted by a few degrees. Use `paper_label` in `scripts/labels.py`, and pop them in on the words they name. Map pins come from `pin` in the same file.
+
+A newspaper clipping is a good scrapbook beat when the story has a real newspaper moment. Make one with:
+
+`python scripts/newspaper.py paper/newspaper.png "MASTHEAD" "Month Year" "First line|Second line"`
+
+Drop it in tilted, and only print wording that is real.
 
 ## Animation
 
-Use `scripts/engine.py` for easing, paste, shadow, slide, drop, pop, and idle motion.
+Use `scripts/engine.py` for easing, paste, shadow, slide, drop, pop, and idle motion. Paste backgrounds with shadow off, at (0, 0), covering the whole frame. Keep every background full frame for the whole scene, including during transitions. Do not slide a background in from a side, because that leaves a black edge.
 
-Write a scene function per beat. Composite in painter's order. After the scene is drawn, draw the caption. Do not paste a top bar.
+Write a scene function per beat. Composite in painter's order. Typical timing inside a scene: the background is already there, then pieces arrive one after another about 0.3 to 0.8 seconds apart, each move lasting about 0.5 to 0.9 seconds, with labels popping on the words they name. Figures and ships keep a small idle bob.
+
+Scene changes use the object wipe from `scripts/transitions.py`: `wipe_windows(scene_starts)`, `scene_under_wipe(...)` to pick the scene, and `wipe_pose(...)` for the object. Make the object tall enough to hide the cut (`wipe_scale`). The wipe lasts about 0.32 seconds and must not stop over the subject. Put a whoosh on each wipe.
+
+After the scene and the wipe are drawn, apply the paper grade, then draw the caption:
+
+`canvas = paper_grade(canvas)` from `scripts/aged.py`
+
+The grade slightly desaturates the frame, warms it, and adds a fixed paper grain that does not flicker. Captions go on after the grade so they stay clean white and gold. Do not paste a top bar.
 
 Captions:
 
@@ -111,6 +150,7 @@ Captions:
 - Bold white serif, with one gold italic keyword, and a thick black outline so the words stay clear on snow, water, and busy collage. Mark that keyword with `*asterisks*`.
 - Centered horizontally, **vertical center at y=1460** of 1920. Do not place them near the bottom edge, where the app interface covers them.
 - Use `draw_caption` from `scripts/captions.py`. Load the generated file with `load_captions("captions.json")` and find the caption for a frame with `caption_at(caps, t)`.
+- Do not leave one word alone on a line. `draw_caption` keeps a slightly too-wide phrase on one line by shrinking it a little, and balances a two-line phrase. Look through the captions and fix any phrase that still leaves a single word on its own line.
 - Source Serif Pro Regular, Bold, and Italic are bundled in `assets/fonts`, along with their license.
 
 Render frames to `frames/%05d.jpg`. If you change the layout, render into a new folder. Do not reuse old frames.
@@ -150,6 +190,11 @@ Check before delivering:
 - First frame and a frame from every scene: no top bar, no border, picture reaches all four edges.
 - Captions sit around y=1460, not down at the bottom.
 - Motion is separate pieces, not a slideshow.
+- The art looks like painted vintage book illustrations with cream-rimmed printed stickers, not flat cartoon pieces on a solid color.
+- Repeated buildings or objects are different drawings, and every prop sits where it belongs.
+- Each transition is a quick sweep, about a third of a second, and the wipe object does not stay over the subject.
+- No caption leaves one word alone on a line.
+- Each scene shows what the narration says at that moment.
 - Voice is easy to hear. Animation sounds are quieter than the voice, about 70%. No music unless requested.
 - Watch or sample the whole length, including transitions.
 
@@ -159,7 +204,7 @@ Every finished video also gets three publishing files. Make them after the pictu
 
 1. **Post caption** (`caption.txt`). The short text that goes with the reel on Instagram, TikTok, Facebook, or YouTube Shorts.
    - Write one short line, a few words, clear and sweet. No hashtags unless asked.
-   - Example: They threw the tea into the harbor.
+   - Examples: Ice across the ocean. They threw the tea into the harbor.
 
 2. **Description** (`description.txt`). A fuller summary for YouTube or a post that needs more context.
    - 120 to 220 words.
@@ -170,8 +215,9 @@ Every finished video also gets three publishing files. Make them after the pictu
 3. **Thumbnail** (`thumbnail.jpg`), 1080×1920.
    - Use a strong frame from the video, with the burned-in narration caption removed. Render that moment again without captions if needed.
    - Show the hero subject clearly: the ship, the object, the place.
-   - Add a paper card with 2 to 4 huge words, the topic name or the hook. Use the bundled heavy font `assets/fonts/Anton-Regular.ttf`. Dark brown and red-brown text on a cream paper card, with a thin brown border and a soft shadow.
-   - Put the card in the upper third, not over the main subject, and keep it inside the center so a profile grid crop does not cut the words.
+   - Add a title of 2 to 4 huge words, the topic name or the hook, split over two lines. The first line is bold white and the second line is gold italic, both in Source Serif Pro with a heavy black outline, the same lettering style as the captions. No card behind the title.
+   - `python scripts/thumbnail.py frame_without_caption.jpg thumbnail.jpg "ICE ACROSS" "THE OCEAN"`
+   - Put the title in the upper part of the frame, not over the main subject, and keep it inside the center so a profile grid crop does not cut the words.
    - No channel logo, no top bar, no border around the whole image.
    - Check the thumbnail at phone size. The words must be readable.
 
