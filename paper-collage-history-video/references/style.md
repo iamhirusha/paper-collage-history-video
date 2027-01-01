@@ -4,18 +4,21 @@ The approved look is a vintage illustrated book brought to life as a paper colla
 
 ## Picture
 
-- Full-bleed painted vintage backgrounds: each scene is a painted place, such as a harbor, a winter lake, the open sea, a colonial waterfront, or the wooden inside of a ship, in watercolor and ink on aged paper. The sky, clouds, water, and distant buildings are painted into the plate.
-- Figures and props are printed book illustrations cut out as stickers, with a cream paper rim about 12 to 14 px wide, a slightly uneven cut edge, and a soft warm shadow.
+- **Generate the beauty, code the motion.** Every scene is a generated, detailed, full-bleed paper-collage background plate, and every moving element is a generated, detailed cut-out animated over it. Code animates, shadows, labels, captions, and simple effects only. It never draws scenery or subjects.
+- Plates: one per story beat, with named detail in the prompt, visible paper grain, torn cream paper edges, and soft shadows between layers. Three depth layers: detailed foreground plants, detailed midground, detailed background landscape, with individual trees, stonework, rooftops, and terraces where the place has them. No flat triangle mountains, no empty flat areas, no text, border, or frame.
+- The plate is prepared oversized (1160×2048) and drifts slowly behind the pieces.
+- Figures and props are printed book illustrations cut out as stickers, generated alone with their distinguishing features named, with a cream paper rim about 12 to 14 px wide, a slightly uneven cut edge, and a soft warm shadow (offset +9,+13, blur 9, 32% opacity). A piece that could be mistaken for something else is regenerated, not shipped.
 - Several buildings or objects of the same kind are different drawings, never copies of one sticker.
 - Small paper label cards: cream textured fill, bold brown serif text, thin brown border, slightly tilted. Map pins are red with a cream center.
 - Scrapbook pieces when the story has them, such as a newspaper clipping with a masthead, a date, and a short real passage, dropped in tilted.
-- Map scenes: deep teal paper ocean, tan paper continents with a cream rim and soft shadow, pins dropping, labels popping, a dotted dark red route drawing on, and a small ship following it.
+- Map scenes: traced from real geography, deep teal paper ocean, tan or muted green paper land with a cream rim and soft shadow, texture speckles, hill contour rings, labelled pins dropping, labels popping, a dotted dark red route drawing on, and a small hero piece following it.
 - A final paper grade over the whole frame: slight desaturation, a warm tint, and fixed paper grain. Captions are drawn after the grade.
 
 ## Motion
 
-- The background is already in place. Pieces slide, drop, and pop in one after another, and labels pop on the words they name.
-- Scene changes: the hero object, enlarged, sweeps across the frame in about 0.32 seconds and covers the cut. It does not stop over the subject.
+- The plate is already in place and drifts slowly. Pieces slide, drop, and pop in one after another on the spoken words, and labels pop on the words they name. Micro-motion such as idle bob, birds, steam, and leaves keeps something moving, so nothing stays still for more than about 3 seconds.
+- Scene changes: the hero object, enlarged, sweeps across the frame in about 0.32 seconds and covers the cut. It starts and ends fully off screen and does not stop over the subject. A 0.6 second paper-layer slide of the next plate is also allowed, with the old scene kept underneath so no black edge shows.
+- Before the full render, one full-size frame from every scene is checked on a contact sheet, and weak scenes are regenerated.
 
 ## Layout that was accepted
 

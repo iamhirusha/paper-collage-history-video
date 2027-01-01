@@ -11,8 +11,10 @@ Copy the `paper-collage-history-video` folder into your agent's skills directory
 ## What it makes
 
 - 1080×1920, 30 fps
-- Painted vintage full-bleed backgrounds with layered cream-rimmed printed-illustration stickers that slide, drop, and pop
-- Quick object-wipe transitions and a final paper grade
+- Generated detailed full-bleed paper-collage background plates, slowly drifting, with layered cream-rimmed printed-illustration cut-outs that slide, drop, and pop
+- Code animates and adds shadows, labels, and captions; it does not draw scenery or subjects
+- Quick object-wipe transitions (or an optional paper-layer slide) and a final paper grade
+- A quality gate: one full-size frame from every scene checked before the full render
 - No top bar and no frame around the picture
 - Captions above the bottom edge
 - Voice at full volume, animation sounds at 70% of the voice, no music unless asked

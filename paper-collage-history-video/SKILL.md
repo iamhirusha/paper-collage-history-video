@@ -7,6 +7,8 @@ description: Use when making a vertical paper-collage history reel, or when some
 
 Make one standalone vertical reel that looks handcrafted: separate paper pieces that slide, drop, pop, and assemble, timed to a calm narrated story. This is not a slideshow of finished pictures, and not a Ken Burns zoom over stills.
 
+**Generate the beauty, code the motion.** Every scene is a generated, detailed paper-collage background plate, and every moving element is a generated, detailed cut-out animated over that plate. Code animates, adds shadows, labels, captions, and simple effects. Code never draws the scenery or the subjects.
+
 Any agent can follow this file. The helper scripts sit in `scripts/`.
 
 ## Start of every job
@@ -62,16 +64,17 @@ Canvas: **1080×1920, 9:16, 30 fps**. The scene fills the frame edge to edge.
 - **No top bar.** No title strip, no channel name, no category label.
 - **No frame.** No border, no colored margin, no strip of empty background along the top, bottom, left, or right. Ground, water, map, or sky must reach the edges. If a paper layer has a transparent edge, extend that layer so the gap is covered.
 - Paper-collage look: a vintage illustrated book or scrapbook, not a flat cartoon. Figures and props look like printed illustrations cut from an old book and stuck on as stickers: a cream paper rim about 12 to 14 px wide with a slightly uneven hand-cut edge, and a soft warm-brown shadow down and to the right.
-- Backgrounds are full-bleed painted vintage illustrations of the place: a harbor, a winter lake, the open sea, a waterfront, the inside of a ship, with the sky, clouds, water, trees, and distant buildings painted into the plate in watercolor and ink on aged paper. Each scene gets its own painted place. Do not use a flat solid color field, a plain paper wash as the main background, simple geometric clouds, or clip-art shapes. Use aged book paper (`book_paper` in `scripts/aged.py`) only where the story calls for a page, such as under a document.
+- Backgrounds are generated, detailed, full-bleed paper-collage plates of the place: a harbor, a winter lake, the open sea, a waterfront, the inside of a ship, a hill-country railway. Each story beat gets its own plate, with visible paper grain, torn cream paper edges, and soft shadows between the paper layers. Each plate has three depth layers: detailed foreground plants, a detailed midground, and a detailed background landscape, with individual trees, stonework, rooftops, terraces, and fields where the place has them. Do not use a flat solid color field, a plain paper wash as the main background, flat triangle mountains, simple geometric clouds, clip-art shapes, or large empty flat areas. Use aged book paper (`book_paper` in `scripts/aged.py`) only where the story calls for a page, such as under a document.
+- Code does not draw scenery or subjects. Do not build mountains, trees, houses, buildings, animals, people, vehicles, or landscapes with `scripts/paperart.py` or any other drawing code. Code may only animate, and draw shadows, labels, captions, map texture, and simple effects such as steam, birds, leaves, and route dots.
 - The 12 to 14 px rim is the width on screen, after the sticker is scaled for the scene. `--border` is measured in pixels of the input image, so choose it from the scale the sticker will be drawn at: `--border` = wanted on-screen rim / (sticker width on screen / input image width). For example, if a 600 px wide input is drawn 300 px wide on screen, the scale is 0.5, so use `--border 26` for a rim of about 13 px. If the sticker is drawn larger than its input, use a smaller `--border`. Check the result on screen, not in the saved PNG.
-- A map scene uses an aged map plate: a deep teal paper ocean and tan paper continents with a thin cream rim and a soft shadow, full bleed.
+- A map scene uses a map traced from real geography, not a stylised blob. See "Map scene" below.
 - Palette is muted and vintage: warm browns, faded reds, dusty blues, cream. Avoid bright poster colors and plastic-looking ice or water.
 - Scrapbook details are welcome when they belong to the story: torn paper edges, a newspaper clipping, a small label, a stamp. Keep them as paper pieces, not decoration piled on for its own sake.
-- Reject a piece if it looks like a simple cartoon, a vector icon, or a children's sticker sheet. Redraw it as a detailed vintage illustration before animating.
+- Reject a piece if it looks like a simple cartoon, a vector icon, or a children's sticker sheet, or if it could be mistaken for something else, such as a bullock that reads as a sheep. Regenerate it as a detailed vintage illustration, naming its distinguishing features, until it reads instantly at phone size. Do not ship an ambiguous or crude piece and report it as a weaker scene. Fix it.
 - When a scene shows several of the same kind of thing, such as three buildings, three houses, or two ships, make each one a different drawing. Do not paste copies of one sticker side by side.
 - Every piece sits where it belongs: a crate on the ground or a dock, a ship on the water, a person standing on the ground. Nothing floats in the sky or on the sea unless the story says so.
 - The picture matches the words. If the narration mentions a machine, a place, or a person at that moment, show it.
-- Build each scene from layers, back to front: full-bleed paper background, rear scenery, main subject, secondary figures, foreground ground or water, labels.
+- Build each scene from layers, back to front: the full-bleed generated plate (which already holds the rear scenery and the foreground), then the main subject, secondary figures and props, foreground pieces if the story needs them, labels.
 - Pieces keep the same drawing while they move. Do not regenerate a piece mid-move.
 - Reuse the hero object across scenes when the story has one, such as a tea chest, a ship, or a tool.
 
@@ -83,29 +86,49 @@ Allowed moves, smooth and eased, with a slight overshoot and settle:
 - stagger arrivals so pieces land one after another
 - map: pin drops, label pops, dotted route draws on, a ship or marker follows the route
 - transition: the hero object, enlarged, sweeps across the frame from off the left edge to off the right edge in about 0.32 seconds. It covers the cut at the middle, and the next scene is already underneath for the second half. See `scripts/transitions.py`.
+- transition, optional: the next plate slides in as a paper layer over 0.6 seconds, with the old scene kept underneath so no black edge shows. See `scripts/plates.py`.
 - small idle bob or drift while a piece holds
 
 Not allowed as the main motion: whole-frame zoom, crossfade between finished posters, or a still held for more than about 3 seconds with nothing moving.
 
 ## Making the pieces
 
-Backgrounds first. Generate each scene's background as a full painted vintage illustration, portrait, with no text, no border, and no frame. Prompt shape:
+### Background plates
 
-> Full bleed vintage book illustration of [place and year], painted aged paper, [sky and light], [water, land, distant buildings or trees], muted colors, soft watercolor and ink, paper grain, no text, no border, no frame.
+Generate **one plate per story beat**, vertical 9:16. Name each plate after its beat, such as `plates/plate_harbor.png`, and keep them in `plates/`.
 
-Then fit it to the frame:
+Plate prompt, fill only the bracket:
 
-`python scripts/aged.py fit raw/bg_harbor.png paper/bg_harbor.png`
+> Vertical 9:16 full-bleed handcrafted layered paper collage scene of [SCENE WITH NAMED DETAIL], illustrated cut-paper style, visible paper grain and torn cream paper edges on every layer, soft shadows between paper layers, flat illustrated colour with rich detail in every layer, individual trees, stonework, rooftops, terraces, fields, three depth layers: detailed foreground plants, detailed midground, detailed background landscape, warm natural colours, the scene fills the frame edge to edge, no text, no letters, no border, no frame, no margin, no watermark.
 
-This scales and crops the plate to 1080×1920 so it reaches every edge, and mutes and warms it slightly so all scenes share one palette. Backgrounds that already contain the place look richer than empty skies with separate scenery pasted on.
+Name the beauty in the bracket, or you will not get it. "Mountains and a train track" gives a flat, empty scene. "A stone railway viaduct with arches crossing a green valley in the Sri Lanka hill country, a tunnel mouth in a forested hillside, tea terraces in neat rows, layered forest" gives a rich one. For every plate, name:
 
-Pieces:
+1. The main structure with its material and parts: "stone viaduct with arches", "station building with tiled roof and platform", "wooden wharf with stacked crates".
+2. The landscape in layers: foreground plants, midground fields, terraces, or street, background hills, buildings, or sea, and the sky.
+3. The surface detail: terrace rows, stonework, roof tiles, individual trees, river, path, fences.
+4. The open space where the hero piece will travel: the track, road, river, or clearing, left empty. Do not bake the hero train, person, animal, or ship into the plate if it needs to move. Generate it separately as a cut-out. The final plate may show the hero already in the scene.
+5. The place and period, such as "1860s Ceylon" or "1840s Boston harbor", so buildings, clothes, and plants are right.
 
-Prefer an image model that can return a transparent PNG, such as Google Flow or Gemini with an image model that supports transparency. Generate each person, ship, building, and prop **alone**, as a paper cut-out sticker, with no text in the image.
+Plate rules:
+
+- Full bleed, edge to edge. Reject any plate with a border, frame, margin, baked-in text or letters, watermark, flat triangle mountains, or large empty flat-colour areas. Regenerate it. Do not fix it in code.
+- Keep warm natural colours consistent across all plates in one video: the same greens, the same cream paper, the same sky treatment, so the scenes feel like one world.
+
+Prepare each plate oversized, so it can drift:
+
+`python scripts/plates.py fit raw/plate_harbor.png plates/plate_harbor.png`
+
+This scales and crops the plate to 1160×2048 and mutes and warms it slightly so all scenes share one palette. (`python scripts/aged.py fit` still makes a still 1080×1920 plate, but the oversized plate is preferred.)
+
+### Cut-outs
+
+Prefer an image model that can return a transparent PNG, such as Google Flow or Gemini with an image model that supports transparency. Generate the hero object, each person, animal, vehicle, ship, building, and prop **alone**, as a paper cut-out sticker, with no text in the image.
 
 Prompt shape:
 
-> A single isolated vintage printed book illustration of [subject], hand colored engraving or watercolor print, muted sepia and dusty colors, aged paper texture, ink linework, plain flat pale background, no text, no border.
+> A handcrafted paper cut-out sticker of [SUBJECT WITH DISTINGUISHING FEATURES, side view], vintage printed book illustration, illustrated collage, visible paper texture, aged paper grain, faded ink, muted sepia and dusty colors, cream paper border, isolated on a plain flat background, no text, no frame.
+
+Name the distinguishing features: "humped zebu bullock pulling a wooden cart loaded with coffee sacks", "1860s steam locomotive with tall chimney and cowcatcher", "railway workers carrying a wooden sleeper". Generic names give ambiguous animals and people. Use a side view for anything that travels.
 
 If the model cannot do transparency, generate the piece on a plain flat background and cut it out:
 
@@ -117,9 +140,13 @@ Every sticker needs the cream rim. `cutout.py` adds one. If a transparent piece 
 
 `python scripts/stickers.py cut/person.png stickers/person.png`
 
-Pass a folder to do every PNG in it. Then check each sticker on a teal or dark background. Reject leftover background, halos, rectangular cards, and missing rims. A crowd must be separate people or a cut-out group with a paper rim, not a photo rectangle.
+Pass a folder to do every PNG in it. Both `cutout.py` and `stickers.py` add transparent padding before the rim, so a piece that touches the edge of its image still gets a rim on every side. Then check each sticker on a checkerboard, and on a teal or dark background if you like. Reject leftover background, halos, rectangular cards, and missing rims. A crowd must be separate people or a cut-out group with a paper rim, not a photo rectangle.
 
-If a generated prop or building comes out wrong, draw it instead as a vintage illustration with ink outlines, muted color, paper grain, and aging, then add the rim with `scripts/stickers.py`.
+The subject must read instantly at phone size. If a generated piece comes out wrong, crude, or ambiguous, regenerate it with a more specific prompt. Do not draw it in code, and do not ship it as a weaker scene.
+
+Give every piece a soft shadow so it sits on the paper world instead of looking pasted flat: `paste_sprite(..., shadow=True, shadow_off=(9, 13), shadow_blur=9, shadow_alpha=0.32)`.
+
+Reuse the same hero cut-out across all scenes, and mirror it with `flip=True` so it faces the direction of travel. Pieces keep the same drawing while they move.
 
 Add all words later as labels or captions.
 
@@ -131,13 +158,28 @@ A newspaper clipping is a good scrapbook beat when the story has a real newspape
 
 Drop it in tilted, and only print wording that is real.
 
+## Map scene
+
+- Trace the real outline of the land from longitude and latitude points, in order around the coast, and project those points onto the canvas. Do not use a narrow stylised blob.
+- Put a cream rim polygon, slightly larger, under the land polygon. Give the land layered paper greens and about 2,600 texture speckles clipped to the land, add contour rings for hills, and use a paper ocean with wave arcs. Keep the approved aged-map colours: a deep teal paper ocean and tan or muted green paper land, full bleed.
+- Labelled pins pop at the places in the story, a dotted route draws between them (dark red dots with a cream outline), and a tiny hero piece follows the route.
+- Check the shape against the real geography. A recognisable shape with labels beats a pretty blob.
+
 ## Animation
 
-Use `scripts/engine.py` for easing, paste, shadow, slide, drop, pop, and idle motion. Paste backgrounds with shadow off, at (0, 0), covering the whole frame. Keep every background full frame for the whole scene, including during transitions. Do not slide a background in from a side, because that leaves a black edge.
+Use `scripts/engine.py` for easing, paste, shadow, slide, drop, pop, and idle motion, and `scripts/plates.py` for the plate.
+
+- Plate drift: the plate moves slowly behind the pieces, a parallax drift. `paste_plate(canvas, plate, t, seg_start)` places the oversized plate at `x = -40 + 18*sin((t-seg_start)*0.35)`, `y = -64 + 12*cos((t-seg_start)*0.28)`. The plate is larger than the frame, so it always covers every edge. Do not paste a 1080×1920 background at an offset, because that leaves a black edge.
+- Pieces slide, drop, or pop in staggered, timed to the exact spoken words, with an ease-out-back overshoot and settle.
+- The hero piece travels through the open space left in the plate: along the track, road, or river, shrinking slightly with distance, and tilting a few degrees on a slope.
+- Micro-motion everywhere, so nothing stays still for more than about 3 seconds: idle bob, drifting clouds that are part of the plate's motion, birds as simple arcs, soft steam puffs rising, growing, and fading, falling leaves, and sleepers, labels, or pins popping in sequence about 0.5 seconds apart.
+- Code-drawn effects are fine only for shadows, steam, birds, dots, leaves, labels, captions, and map texture. Never for scenery or subjects.
 
 Write a scene function per beat. Composite in painter's order. Typical timing inside a scene: the background is already there, then pieces arrive one after another about 0.3 to 0.8 seconds apart, each move lasting about 0.5 to 0.9 seconds, with labels popping on the words they name. Figures and ships keep a small idle bob.
 
-Scene changes use the object wipe from `scripts/transitions.py`: `wipe_windows(scene_starts)`, `scene_under_wipe(...)` to pick the scene, and `x, y, rot, scale = wipe_pose(w, hero)` for the object, passing the same sprite you paste. `wipe_pose` scales the object so it covers the full width and height of the frame, whatever its shape, and starts and ends its path fully off screen, so it never pops in or out. The wipe lasts about 0.32 seconds and must not stop over the subject. Put a whoosh on each wipe.
+Scene changes use the object wipe from `scripts/transitions.py`, the transition approved on the ice reel: `wipe_windows(scene_starts)`, `scene_under_wipe(...)` to pick the scene, and `x, y, rot, scale = wipe_pose(w, hero)` for the object, passing the same sprite you paste. `wipe_pose` scales the object so it covers the full width and height of the frame, whatever its shape, and starts and ends its path fully off screen, so it never pops in or out. The wipe lasts about 0.32 seconds and must not stop over the subject. Put a whoosh on each wipe.
+
+A paper-layer slide is also allowed: the next plate slides in over the old scene over 0.6 seconds with ease-out-cubic, with a 16 px dark paper-edge shadow on its leading edge. `paper_slide(canvas, next_plate, t, cut_time, next_seg_start)` in `scripts/plates.py` does this. The old scene stays underneath until the new plate covers it, so no black edge appears, and the slide ends exactly on the drifting plate position. Use it for some cuts or all of them, but it does not replace the wipe as the default. Do not use crossfades or whole-frame zooms.
 
 After the scene and the wipe are drawn, apply the paper grade, then draw the caption:
 
@@ -148,7 +190,7 @@ The grade slightly desaturates the frame, warms it, and adds a fixed paper grain
 Captions:
 
 - Short phrases, usually 3 to 7 words, timed to the narration.
-- Bold white serif, with one gold italic keyword, and a thick black outline so the words stay clear on snow, water, and busy collage. Mark that keyword with `*asterisks*`.
+- Bold white serif, size 72, with one gold italic keyword, and a thick black outline (stroke 5) so the words stay clear on snow, water, and busy collage. Mark that keyword with `*asterisks*`. This is the approved caption style. Do not make the outline thinner or the text smaller.
 - Centered horizontally, **vertical center at y=1460** of 1920. Do not place them near the bottom edge, where the app interface covers them.
 - Use `draw_caption` from `scripts/captions.py`. Load the generated file with `load_captions("captions.json")` and find the caption for a frame with `caption_at(caps, t)`.
 - Do not leave one word alone on a line. `draw_caption` keeps a slightly too-wide phrase on one line by shrinking it a little, and balances a two-line phrase. Look through the captions and fix any phrase that still leaves a single word on its own line.
@@ -181,6 +223,14 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
   `python scripts/mix.py voice.wav sfx.wav mix.wav 0.70`
 - `scripts/make_sfx.py` can write simple whoosh, pop, wood-hit, and splash sounds if no sound library is available.
 
+## Quality gate, before the full render
+
+This is what stops poor graphics from shipping.
+
+1. Before rendering the full video, render one frame from **every** scene at full 1080×1920, about 62% through each segment, and build a contact sheet.
+2. Look at every frame full size, not only the contact sheet. Reject and regenerate any scene with flat code-drawn shapes, triangle mountains, empty areas, an ambiguous animal or person, a blob map, a border or frame, baked-in text, a hero piece with no shadow, or captions covered or at the bottom.
+3. Render the full frame sequence only after every scene passes.
+
 ## Export and check
 
 `python scripts/assemble.py frames/%05d.jpg mix.wav output.mp4`
@@ -191,9 +241,12 @@ Check before delivering:
 - First frame and a frame from every scene: no top bar, no border, picture reaches all four edges.
 - Captions sit around y=1460, not down at the bottom.
 - Motion is separate pieces, not a slideshow.
-- The art looks like painted vintage book illustrations with cream-rimmed printed stickers, not flat cartoon pieces on a solid color.
+- The art looks like detailed layered paper-collage plates with cream-rimmed printed cut-outs, not flat cartoon pieces or code-drawn shapes on a solid color.
+- Every scene is a generated plate with three depth layers, and every moving element is a generated cut-out with a soft shadow.
+- The plate drifts, pieces arrive staggered on the spoken words, and nothing stays still for more than about 3 seconds.
+- Frames from the transitions show no black edge.
 - Repeated buildings or objects are different drawings, and every prop sits where it belongs.
-- Each transition is a quick sweep, about a third of a second, and the wipe object does not stay over the subject.
+- Each transition is a quick sweep, about a third of a second, and the wipe object does not stay over the subject, or a 0.6 second paper-layer slide.
 - No caption leaves one word alone on a line.
 - Each scene shows what the narration says at that moment.
 - Voice is easy to hear. Animation sounds are quieter than the voice, about 70%. No music unless requested.
@@ -222,7 +275,7 @@ Every finished video also gets three publishing files. Make them after the pictu
    - No channel logo, no top bar, no border around the whole image.
    - Check the thumbnail at phone size. The words must be readable.
 
-Deliver the MP4 together with the caption, the description, and the thumbnail. Say what topic it covers and note any scene that still looks weaker than the rest.
+Deliver the MP4 together with the caption, the description, and the thumbnail. Say what topic it covers. Fix any weak or ambiguous scene before delivering instead of shipping it. If something truly could not be fixed, say so plainly.
 
 ## Do not
 
@@ -232,3 +285,5 @@ Deliver the MP4 together with the caption, the description, and the thumbnail. S
 - Do not add music by default.
 - Do not make a multi-part series.
 - Do not present a sequence of still images as this style.
+- Do not draw scenery or subjects in code.
+- Do not ship an ambiguous or crude piece as a weaker scene.
