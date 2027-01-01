@@ -20,7 +20,7 @@ If you remember nothing else: **generate the beauty, code the motion.**
 | Depth | Everything on one flat plane | Torn cream paper edges + soft shadow between layers + parallax drift of the plate behind the moving pieces |
 | Motion | Pieces moved over a static flat background | Plate drifts slowly, pieces slide/drop/pop staggered on the spoken words, steam/birds/leaves/sleepers/labels micro-motion, paper-layer slide transitions |
 | Checking | Rendered, then noticed weak scenes in the report | One full-size frame from EVERY scene checked on a contact sheet BEFORE rendering; crude scenes regenerated, never shipped |
-| Music | (separate change, same period) no music | Matching instrumental music by default, low and ducked under voice |
+| Music | no music unless asked | Keep no music unless asked. Do not add music by default |
 
 ## 1. Backgrounds — the plates (this is where the beauty comes from)
 
@@ -66,9 +66,9 @@ Generate hero object, people, animals, vehicles each **alone**.
 
 Bundle in `assets/fonts/`: `SourceSerifPro-Regular.ttf`, `SourceSerifPro-It.ttf`, `SourceSerifPro-Bold.ttf`. Fallback DejaVu Serif family only.
 
-- Captions: Source Serif Pro Regular, size 64 (shrink to 44 if >2 lines), max width 960, line height 1.22×, centred, vertical centre y=1460 of 1920, warm white (250,246,236), one gold italic keyword (232,184,75, Source Serif Pro Italic, marked *asterisks*), stroke 2px (40,24,12,150), shadow (+3,+5) black 170 alpha blur 5. Phrases 3–7 words, timed to narration.
+- Captions: bold white serif, size 72, one gold italic keyword, thick black outline (stroke 5), centered, vertical centre y=1460 of 1920. Phrases 3–7 words, timed to narration. This is the approved caption style. Do not use the older size 64 regular face or the thin 2px stroke.
 - Labels: Source Serif Pro Bold size 44–46, cream paper card fill (238,226,196) with paper texture, ink (70,40,22), border (120,80,45) 3px, rounded radius 10–12, padding x30 y14. Pop in ease-out-back overshoot 1.7 over 0.55s + idle bob 4px.
-- Thumbnail card: same label style, size 92, 2–4 huge words, upper third.
+- Thumbnail: a strong frame from the video, with a two-line title of 2–4 huge words, first line bold white and second line gold italic, heavy black outline, no card behind the title, upper part of the frame.
 - No text baked into generated plates or cut-outs. All words are added in code as labels/captions, so they stay sharp and correct.
 
 ## 4. Animation — motion over the plates
@@ -96,7 +96,7 @@ Bundle in `assets/fonts/`: `SourceSerifPro-Regular.ttf`, `SourceSerifPro-It.ttf`
 
 - Script 60–90s, 140–210 words, fact-checked, open inside the situation, end on consequence.
 - Voice Kokoro am_michael speed 0.95, 100% level, phrase timings kept.
-- Matching instrumental background music by default, calm, matching topic/place/mood, no vocals, no phonk unless asked, low and ducked under narration (~-34 dBFS RMS in pauses), fade in/out, thin for sombre sections. Animation SFX 70% of voice.
+- No background music unless the person asks for it. Sparse animation and diegetic sounds at 70% of the voice. No ambience beds.
 - Deliver MP4 + caption.txt + description.txt + thumbnail.jpg together.
 
 ## Checklist for the agent before delivering
@@ -109,11 +109,11 @@ Bundle in `assets/fonts/`: `SourceSerifPro-Regular.ttf`, `SourceSerifPro-It.ttf`
 - [ ] Parallax plate drift, paper slide transitions, staggered pop-ins on spoken words, micro-motion, nothing still >3s
 - [ ] Full-size frame from every scene checked before rendering, contact sheet made
 - [ ] 1080×1920, 30fps, full-bleed, no top bar/frame/logo
-- [ ] Voice clear on top, matching music ducked underneath, SFX 70%
+- [ ] Voice clear on top, sparse sounds at 70% of the voice, no music unless asked, no ambience beds
 
 ## Pacing and hooks (added 2027-01-01 after user criticism)
 
 Beautiful is not enough — the tourism/cinnamon reels held scenes 10-20s and bored the viewer. Rules: hook in first 2 seconds (surprising claim + hero + label), visual change every 2-4s, plate holds max ~5s with new element every 2-3s, cut on caption phrases not sentences, 18-25 visual beats per reel, pattern interrupt every 7-10s (question/number/map pin/comparison/scale-up), short script lines 8-14 words, obvious motion not just drift, pacing check listing segment durations before rendering.
 
 ## Attention elements (added 2027-01-01)
-Every concrete mention gets its own element popping in on the spoken words: place/town/village → Sri Lankan railway station name board or road sign with that name, authentic local style, researched; named person → search reference, make paper cut-out element of that actual person + name label, never generic; object/number/date → cut-out or big paper card. Always be adding — an attention element for almost every phrase. Signs and people are the pattern interrupts that keep attention.
+Every concrete mention gets its own element popping in on the spoken words: place/town/village → a sign with that name in the authentic style of that country and period (Sri Lankan railway boards only for Sri Lanka topics); named person → search reference, make paper cut-out element of that actual person + name label, never generic; object/number/date → cut-out or big paper card. Always be adding — an attention element for almost every phrase. Signs and people are the pattern interrupts that keep attention.
