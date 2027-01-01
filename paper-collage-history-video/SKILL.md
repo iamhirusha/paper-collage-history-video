@@ -357,3 +357,17 @@ We overdid diegetic ambience. Correct rule:
 - After Effects style, Lost Ceylon Diaries reference (user 2027-01-01): calm measured narration, ambient cinematic music, archival feel, map overlays, hook question. Matching AE sounds, sparse and tasteful: soft cinematic whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Each sound matches a specific visual action. Not every entrance, not identical pops, no ambience beds.
 - After Effects cinematic sounds, Lost Ceylon Diaries style (user 2027-01-01): calm narrator, cinematic/folk underscoring, hook question, archival/map reveals. Sparse matching AE sound design ONLY: soft whoosh on major transitions/scale reveals, subtle riser before payoff/finale, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards (varied), camera shutter on person/photo reveal, stamp thud on monopoly/tribute, map pin tick + pencil route scratch. Handful per reel, quiet under voice, silence otherwise. Never beds/birdsong/generic pop every entrance.
 - **Correct flag for every nation/era, always** (user 2027-01-01): when British are mentioned/shown use British flag, Dutch → Dutch/VOC flag, Portuguese → Portuguese flag, Arab traders → appropriate period banner/flag, Sri Lanka → real Sri Lanka flag. This applies to ships too: a Portuguese ship flies Portuguese colours, Dutch ship Dutch/VOC, British ship Union Jack/Red Ensign. Never reuse one ship cut-out with Dutch flags for Portuguese/Arab/British beats. Search real period flags, match them, paper-ify. Same for uniforms, buildings, signs of that nation.
+
+## Lost Ceylon Diaries study (3 reels user sent 2027-01-01)
+
+Studied: bird-in-wallet banknotes (DhkwSWjKcQV), flavours/Culture Colombo (DfL0o-7tLhD), Bulto sweet (Dd_Z06rtn1D). Music/SFX could not be verified from playback (speech only returned) — do not assume their SFX pattern; keep our sparse AE rule.
+
+Copy:
+- One warm documentary narrator, short sentences, real pauses, emphasis on names/numbers. Staccato short lines feel faster without rushing voice.
+- Hook first 2s: question/promise/curiosity gap, never slow intro. Bulto strongest: "One coin could buy you something unforgettable." + DO YOU REMEMBER card + thought-bubble sweet.
+- Small persistent series header at top brands every frame (Nature & Wildlife / Table Stories / Food & Culture) without eating hook. Consider series header for Sri Lanka series.
+- Show thing when said, tightly synced, exaggerate scale for memory objects (giant Bulto, huge coins, banknote then bird cut-out, map then dish).
+- Hard cuts, new visual every 3-6s, 2-4s for punchy/nostalgia. Longer holds only per section in list reels.
+- Captions ONE system per series: either full serif sentence subtitles yellow-italic keyword, OR bold white all-caps keyword fragments low-left. Never mix in one reel. Ours is serif+gold — keep consistent.
+- Structure hook -> sectioned journey -> reflective one-line thesis close. No spoken CTA/follow ask; ending line is takeaway. Caption carries question/hashtags.
+- Runtime: list reels can run 2:30, single subject ~1:40 shape safer; ours 60-90s still fine, do not pad.
