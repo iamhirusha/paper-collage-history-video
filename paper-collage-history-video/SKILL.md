@@ -202,8 +202,8 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
 
 - No background music unless the person asks for it. Music was rejected as annoying.
 - Voiceover at **100%**, its full recorded level.
-- Animation sounds at **70%** of the voice. These are the whooshes, pops, paper hits, and splashes on the moves.
-- Put a short sound on entrances and transitions. Do not use a game-like reveal sting.
+- Sound design is sparse After Effects style: soft whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. A diegetic sound only when that thing is mentioned or is the focal element (bird mentioned -> one short bird sound; train -> whistle; soda -> pop+fizz), short and quiet, then silence. No ambience beds, no birdsong/chatter/waves running under scenes, no generic pop/whoosh on every entrance. A handful of sounds per reel. Animation sounds stay at **70%** of the voice, and the voice stays clear on top.
+- Each sound must match a specific visual action. If in doubt, leave it out. Annoying sound is worse than no sound.
 - Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds are `pop`, `splash`, `whoosh`, and `woodhit` in `assets/sfx`:
 
   ```json
@@ -217,7 +217,7 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
 
 - Build `sfx.wav` on the same timeline as the voice, with the same length:
   `python scripts/build_sfx.py voice.wav sfx_timeline.json sfx.wav`
-  - Instead of a sound timeline, you can pass `voice_timing.json` or `captions.json` to place a whoosh at the start of every line or caption.
+  - Do not pass `voice_timing.json` or `captions.json` to place a whoosh at the start of every line or caption. That puts a generic sound on every entrance, which is the annoying pattern. Write a sparse `sfx_timeline.json` instead.
   - Without a timeline, `python scripts/build_sfx.py voice.wav sfx.wav` uses `voice_timing.json` beside the voice file, or else in the current directory. Use `[]` as the timeline for a silent effects track.
 - Then mix:
   `python scripts/mix.py voice.wav sfx.wav mix.wav 0.70`
@@ -249,7 +249,7 @@ Check before delivering:
 - Each transition is a quick sweep, about a third of a second, and the wipe object does not stay over the subject, or a 0.6 second paper-layer slide.
 - No caption leaves one word alone on a line.
 - Each scene shows what the narration says at that moment.
-- Voice is easy to hear. Animation sounds are quieter than the voice, about 70%. No music unless requested.
+- Voice is easy to hear. Animation sounds are quieter than the voice, about 70%. Sparse AE and diegetic sounds only, no ambience beds. No music unless requested.
 - Watch or sample the whole length, including transitions.
 
 ## Caption, description, and thumbnail
@@ -283,7 +283,81 @@ Deliver the MP4 together with the caption, the description, and the thumbnail. S
 - Do not letterbox or leave a margin.
 - Do not put captions at the bottom.
 - Do not add music by default.
+- Do not add ambience beds, or generic motion sounds on every entrance.
 - Do not make a multi-part series.
 - Do not present a sequence of still images as this style.
 - Do not draw scenery or subjects in code.
 - Do not ship an ambiguous or crude piece as a weaker scene.
+
+## Pacing and hooks — do not bore the viewer (user criticism 2027-01-01)
+
+The user said the tourism and cinnamon reels stay 10-20 seconds in the same scene, boring, he lost interest watching, "we need hooks". He is right. Beautiful plates do not save slow pacing.
+
+- HOOK in first 2 seconds: first spoken line is a surprising claim/question, first frame already shows the hero subject + a big label/question card. No slow establishing scene.
+- Visual change every 2-4 seconds MAXIMUM. A scene/plate may not hold longer than ~5 seconds, and even then something new must enter, pop, move across, or change every 2-3 seconds inside it. Never 10-20 seconds on one plate with only parallax drift.
+- Cut on phrases, not sentences: split narration into short phrases (3-7 words, caption chunks) and put a cut, pop, label, route draw, camera punch-in or new element on almost every phrase.
+- More plates, shorter beats: plan 18-25 visual beats for 60-90s, not 8-10 scenes. Reuse plates with different crops/elements/labels if needed rather than holding.
+- Pattern interrupts every ~7-10 seconds: question label ("But why?"), number card, map pin drop, hero object scale-up transition, side-by-side comparison, before/after split.
+- Keep sentences short in script: prefer 8-14 word lines. Long sentences force long scenes. Total still 140-210 words, but more, shorter lines = more cuts.
+- Motion inside a plate must be obvious at phone size: hero travels across frame, elements stagger in, labels pop, steam/leaves/birds. Slow drift alone does not count as motion.
+- Check pacing before rendering: list segment durations; reject any segment >5s without a new visual event, and any 10s stretch without a pattern interrupt. Report longest scene duration when delivering.
+
+## Attention elements: signs, people, real things (user instruction 2027-01-01)
+
+The user wants constant recognisable elements popping in to hold attention, not just scenery. Whenever the narration mentions something concrete, SHOW that thing as its own paper element:
+
+- **Place / town / village mentioned** → add a sign element with that place name, in the authentic style of that country and period, popping in on the spoken name. For a Sri Lankan railway station, use the white or cream trilingual board described below, not a yellow board. For any other country, research that place's real sign and match it. Do not put a Sri Lankan station board on a topic that is not Sri Lanka.
+- **Person mentioned** → find that person (search for reference images of the historical figure) and make a paper cut-out element of them — portrait/figure in collage style based on how they actually looked, with a name label card. E.g. Marco Polo, Ibn Battuta, a king, an inventor. Never a generic person when a real named person is being talked about.
+- **Object / number / date mentioned** → that object as a cut-out, or a big number/date paper card popping in.
+- **Always be adding**: plan an attention element for almost every phrase — sign, person, object, label, map pin, number card. If a phrase has nothing new appearing, rewrite the visual plan.
+- These elements follow the pacing rules: hook first 2s, visual change every 2-4s, pattern interrupt every 7-10s. Signs and people ARE the pattern interrupts.
+
+## SHOW EVERYTHING YOU MENTION — no slideshow (user, angry, 2027-01-01)
+
+"show everything you mention on the video. these shit still feels like a fucking slideshow"
+
+Hard rule, overrides scenery-first thinking:
+- Every concrete thing named in narration MUST appear on screen at that moment, as its own element, doing something: place → its station/road sign + the place; person → that person's cut-out + name label; object → that object cut-out; number/date → big number/date card; action → the element performs it (ship sails, train climbs, bark peels, quills roll, plane lands, tourists arrive, map route draws).
+- Never talk over generic pretty scenery while mentioning things that are not visible. If the script mentions it and the frame doesn't show it, the frame is wrong — add the element or cut the line.
+- No slideshow feel: elements must MOVE with purpose across/through the scene, assemble, transform, travel along routes, enter/exit, interact. A plate with a sticker bobbing on it is a slideshow. Camera punch-ins on the mentioned element, elements scaling up to transition, layers sliding at different speeds.
+- Script-to-visual checklist before rendering: list every noun/place/person/number/action in script, map each to the element + timestamp that shows it. Any unmapped mention = fix before render. Report this checklist.
+- Combined with pacing: hook 2s, visual change 2-4s, plate max ~5s, pattern interrupt 7-10s, attention element almost every phrase.
+- Hook examples the user wants (2027-01-01): question hooks in first 2 seconds, spoken + big label card, e.g. cinnamon: "Why is Ceylon cinnamon considered the world's best cinnamon?"; tourism: "How did Sri Lanka become the next Bali?" Answer the hook question through the story; a comparison hook is a question, not a proven claim.
+- ALWAYS grab the viewer's attention and keep it (user, 2027-01-01). This is the top rule, above beauty: hook question first 2s, then earn the next 3 seconds, every 3 seconds, for the whole reel — new element, sign, person, number, movement, question, payoff. If a stretch would let a scrolling viewer swipe away, it fails, however pretty it is.
+
+## Authentic Sri Lanka references — signs, flag, map, vibes (user, with reference images 2027-01-01)
+
+The station-sign and Pinterest reference images named in the pull request were not included in the repo. Use the written rules below, and search Google or Pinterest for real Sri Lanka signs, flags, maps, and places before inventing any.
+
+- **Railway station name boards are WHITE/cream boards with BLACK text, trilingual**: Sinhala on top, Tamil in middle, ENGLISH CAPS at bottom (e.g. NANU-OYA, PATTIPOLA, HATTON, GALLE, ELLA, COLOMBO FORT, PERADENIYA JUNCTION), sometimes "FEET ABOVE MEAN SEA LEVEL" small at bottom, hanging from platform roof or on posts. NOT yellow boards. Our yellow Sinhala+English signs were wrong — fix to white trilingual style. If Tamil shaping is a problem, solve the font/shaping, do not silently drop a language or change colours.
+- **Sri Lanka flag must be the REAL flag**: search for it, match maroon field, gold lion holding sword, four bo leaves in corners, green and orange vertical stripes, gold border. Never a stylised/invented lion or wrong colours.
+- **Map must be the REAL Sri Lanka shape**: find a real Sri Lanka map/outline image, trace that exact teardrop shape with correct proportions (wider north, pointed south, Jaffna peninsula), check against reference side by side. A generic blob that "is not Sri Lanka" fails.
+- **Sri Lankan vibe elements** (from user's Pinterest reference, use these recognisable things as elements): blue/teal train with people hanging at open doors, Nine Arch Bridge Ella, ELLA station sign, green tuk-tuk, coconut tree hill Mirissa, Galle lighthouse + palm trees at sunset, rope swing over beach with flag, Seema Malaka temple on water, Kandy lake wall, tea hills train curve, stilt/rope swing, red dress coconut hill. Search Pinterest/Google "Sri Lanka" for more real elements for any topic, make paper elements from what you find.
+- General rule for ANY country/topic: search real references for flags, signs, maps, uniforms, buildings before drawing them. Authentic recognisable detail is an attention element; invented wrong detail kills trust with local viewers.
+
+## Sound design: sparse, and only when the thing is shown or mentioned
+
+Earlier notes asked for scene-true sounds and then for ambience beds. Those beds were rejected. The rule that stands:
+
+- No continuous ambience beds. No birdsong, chatter, or waves running under scenes. Silence under the voice is fine.
+- A sound only when that specific thing is mentioned or is the focal element in that moment: bird mentioned or shown as the focus → one short bird sound; water as the focus → brief water; soda → pop and fizz; train as the focus → short whistle or chug; ship → one horn; plane → brief flyby; bark peeling → scrape. Then it stops.
+- Sparse After Effects sounds, a handful per reel, quiet under the voice: soft whoosh only on a major transition or reveal, subtle riser before a payoff, soft deep hit on a big number, date, or flag reveal, quiet paper slide on a sign or label, camera shutter on a person or photo reveal, stamp thud, map pin tick, route pencil scratch. Never a generic pop or whoosh on every entrance.
+- If in doubt, leave it out. Annoying sound is worse than no sound.
+- No background music unless the person asks for it.
+- Voice: keep the current narrator, Kokoro am_michael, unless the person picks a new one. Generic female Kokoro voices were rejected as too generic.
+
+- **Correct flag for every nation/era, always** (user 2027-01-01): when British are mentioned/shown use British flag, Dutch → Dutch/VOC flag, Portuguese → Portuguese flag, Arab traders → appropriate period banner/flag, Sri Lanka → real Sri Lanka flag. This applies to ships too: a Portuguese ship flies Portuguese colours, Dutch ship Dutch/VOC, British ship Union Jack/Red Ensign. Never reuse one ship cut-out with Dutch flags for Portuguese/Arab/British beats. Search real period flags, match them, paper-ify. Same for uniforms, buildings, signs of that nation.
+
+## Lost Ceylon Diaries study (3 reels user sent 2027-01-01)
+
+Studied: bird-in-wallet banknotes (DhkwSWjKcQV), flavours/Culture Colombo (DfL0o-7tLhD), Bulto sweet (Dd_Z06rtn1D). Music/SFX could not be verified from playback (speech only returned) — do not assume their SFX pattern; keep our sparse AE rule.
+
+Copy:
+- One warm documentary narrator, short sentences, real pauses, emphasis on names/numbers. Staccato short lines feel faster without rushing voice.
+- Hook first 2s: question/promise/curiosity gap, never slow intro. Bulto strongest: "One coin could buy you something unforgettable." + DO YOU REMEMBER card + thought-bubble sweet.
+- Do not copy the small persistent series header at the top. This format has no top bar, title strip, channel name, or category label.
+- Show thing when said, tightly synced, exaggerate scale for memory objects (giant Bulto, huge coins, banknote then bird cut-out, map then dish).
+- Hard cuts, new visual every 3-6s, 2-4s for punchy/nostalgia. Longer holds only per section in list reels.
+- Keep one caption system: bold white serif, size 72, one gold italic keyword, thick black outline, centered near y=1460. Do not switch to bold white all-caps fragments low on the left, and do not mix systems in one reel.
+- Structure hook -> sectioned journey -> reflective one-line thesis close. No spoken CTA/follow ask; ending line is takeaway. The post caption stays a few words, short, clear, and sweet, with no hashtags unless asked.
+- Runtime: list reels can run 2:30, single subject ~1:40 shape safer; ours 60-90s still fine, do not pad.
