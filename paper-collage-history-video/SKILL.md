@@ -392,3 +392,9 @@ Funny, happy, natural podcast voices, Muse tts speed 108, Sinhala words phonetic
 - Funny male: avocado_v2:vd2_r8_rep5k_2641_v068_28k_g5k (Jubilant Tower, cheerful) — user: "this one is good"
 - Wacky low playful female: avocado_v2:vd3_vd2_r8_rep1k_0757_v068_28k_g5k (Wacky Haystack, American low cheerful) — user: "2 is good"
 Use these when user wants funny/happy delivery; calm documentary narrator remains for Lost Ceylon history style unless he asks funny. Real Sinhala gTTS voice rejected: not cheerful.
+
+## Background song choice (user 2027-01-02)
+User supplies songs; keep a catalog here and let him choose which song per reel (or suggest matching one and confirm). Mix chosen song low under voice, ducked while speaking, fade in/out, sparse focal sounds kept. Do not commit song MP3s to GitHub (copyright) — files stay in workspace/user/files/.
+Catalog:
+1. Laksha Ganan Wasthu Labee — ලක්ෂ ගණන් වස්තු ලැබී (Saaravita 1965, C.T. Fernando/Anton Rodrigo, Amaradeva) — file workspace/user/files/Laksha_Ganan_Wasthu_Labee.mp3 — START AT 0:27 — level about -27dB in pauses, ducked under voice (user uploaded tea reel at this level, quieter -31dB was too quiet). Happy nostalgic Sri Lanka feel.
+More songs to be added by user later; append each with start time and level he approves.
