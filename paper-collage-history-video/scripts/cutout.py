@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys, os, numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
@@ -51,6 +52,7 @@ def cutout(src, dst, tol=34, border=12, upscale=2, keep_holes=False, extra_bg=No
     else:
         out = rgba
     out = out.crop(out.getbbox())
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
     out.save(dst)
     return out
 

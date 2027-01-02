@@ -37,12 +37,22 @@ import math
 from engine import W, H, lerp, prog, ease_in_out
 
 WIPE_SECONDS = 0.32
+FPS = 30
+
+
+def snap_frame(t):
+    """Round a time in seconds to the nearest whole frame at 30 fps."""
+    return round(float(t) * FPS) / FPS
 
 
 def wipe_windows(scene_starts, duration=WIPE_SECONDS):
-    """Windows (start, middle, end) centered on each scene change."""
+    """Windows (start, middle, end) centered on each scene change.
+
+    Scene starts are rounded to whole frames so the cut and the wipe use the
+    same moment.
+    """
     half = duration / 2
-    return [(st - half, st, st + half) for st in scene_starts]
+    return [(snap_frame(st) - half, snap_frame(st), snap_frame(st) + half) for st in scene_starts]
 
 
 def active_wipe(t, windows):
@@ -86,7 +96,7 @@ def scene_for(t, scenes):
     """scenes is a list of (start, scene_function) in time order."""
     fn = scenes[0][1]
     for st, f in scenes:
-        if t >= st:
+        if t + 1e-9 >= snap_frame(st):
             fn = f
     return fn
 

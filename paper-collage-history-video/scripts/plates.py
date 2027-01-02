@@ -35,7 +35,7 @@ SLIDE_SECONDS = 0.6
 
 
 def fit_plate(src, dst=None, tint=True):
-    """Prepare a generated plate: cover-fill to 1160x2048 and mute it slightly."""
+    """Prepare a generated plate: cover-fill to 1160x2048 and keep its warm saturated color."""
     im = Image.open(src) if isinstance(src, (str, bytes)) or hasattr(src, "__fspath__") else src
     im = cover_fill(im, PLATE_W, PLATE_H)
     if tint:
@@ -62,6 +62,21 @@ def _as_rgba(im):
     return im.convert("RGBA")
 
 
+def _paste_shifted(canvas, plate, x, y):
+    """Composite plate onto the frame at a sub-pixel offset (x, y).
+
+    Uses an affine transform with bicubic sampling so a slow drift moves by
+    fractions of a pixel instead of jumping on whole pixels.
+    """
+    shifted = plate.transform(
+        (W, H),
+        Image.Transform.AFFINE,
+        (1, 0, -x, 0, 1, -y),
+        resample=Image.Resampling.BICUBIC,
+    )
+    canvas.alpha_composite(shifted, (0, 0))
+
+
 def paste_plate(canvas, plate, t, seg_start):
     """Paste the drifting plate. If the plate is only 1080x1920 it is pasted still."""
     plate = _as_rgba(plate)
@@ -71,9 +86,9 @@ def paste_plate(canvas, plate, t, seg_start):
         canvas.alpha_composite(plate, (0, 0))
         return
     x, y = plate_drift(t, seg_start)
-    x = min(0, max(W - plate.size[0], int(round(x))))
-    y = min(0, max(H - plate.size[1], int(round(y))))
-    canvas.alpha_composite(plate, (x, y))
+    x = min(0.0, max(W - plate.size[0], x))
+    y = min(0.0, max(H - plate.size[1], y))
+    _paste_shifted(canvas, plate, x, y)
 
 
 def paper_slide(canvas, next_plate, t, cut_time, next_seg_start=None, duration=SLIDE_SECONDS,
@@ -106,7 +121,7 @@ def paper_slide(canvas, next_plate, t, cut_time, next_seg_start=None, duration=S
         ox, oy = dx, dy + (H - dy) * (1 - e)
     else:
         raise ValueError("direction must be right, left, top, or bottom")
-    ox, oy = int(round(ox)), int(round(oy))
+    # Keep sub-pixel offsets so the slide and the drift stay smooth.
     if 0 < p < 1 and shadow > 0:
         band = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
         col = (60, 40, 20, 110)
@@ -122,7 +137,7 @@ def paper_slide(canvas, next_plate, t, cut_time, next_seg_start=None, duration=S
         ImageDraw.Draw(band).rectangle(box, fill=col)
         band = band.filter(ImageFilter.GaussianBlur(shadow / 2))
         canvas.alpha_composite(band)
-    canvas.alpha_composite(plate, (ox, oy))
+    _paste_shifted(canvas, plate, ox, oy)
     return True
 
 

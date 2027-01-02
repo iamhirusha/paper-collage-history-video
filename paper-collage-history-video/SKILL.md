@@ -204,7 +204,7 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
 - Voiceover at **100%**, its full recorded level.
 - Sound design is sparse After Effects style (Lost Ceylon Diaries reference): soft whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Diegetic sound ONLY when that thing is mentioned/focal (bird mentioned -> one bird sound; train -> whistle; soda -> pop+fizz), short and quiet, then silence. NO ambience beds, no birdsong/chatter/waves running under scenes, no generic pop/whoosh on every entrance. A handful of sounds per reel, voice clear on top.
 - Each sound must match a specific visual action. If in doubt, leave it out. Annoying sound is worse than no sound.
-- Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds are `pop`, `splash`, `whoosh`, and `woodhit` in `assets/sfx`:
+- Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds in `assets/sfx` are `pop`, `splash`, `whoosh`, `woodhit`, `riser`, `deephit`, `paperslide`, `shutter`, `stamp`, `pintick`, and `pencil`:
 
   ```json
   [
@@ -335,28 +335,17 @@ The station-sign and Pinterest reference images named in the pull request were n
 - **Sri Lankan vibe elements** (from user's Pinterest reference, use these recognisable things as elements): blue/teal train with people hanging at open doors, Nine Arch Bridge Ella, ELLA station sign, green tuk-tuk, coconut tree hill Mirissa, Galle lighthouse + palm trees at sunset, rope swing over beach with flag, Seema Malaka temple on water, Kandy lake wall, tea hills train curve, stilt/rope swing, red dress coconut hill. Search Pinterest/Google "Sri Lanka" for more real elements for any topic, make paper elements from what you find.
 - General rule for ANY country/topic: search real references for flags, signs, maps, uniforms, buildings before drawing them. Authentic recognisable detail is an attention element; invented wrong detail kills trust with local viewers.
 
-## Sound design: diegetic, not generic motion sounds (user 2027-01-01)
+## Sound design: sparse sounds only (user 2027-01-01)
 
-User: ignore voice change; background/motion sounds aren't good, kind of annoying. Make sounds match what is seen/heard: water → water sound, rain → a little rain, bird → bird sound, soda → pop and sparkling. Like that.
+- No background music unless the person asks for it.
+- A few short sounds per reel, each tied to a visible or mentioned thing. A bird mentioned or shown as the focus gets one short bird sound. Water in focus gets a brief water sound. A soda gets a pop and fizz. A train in focus gets a short whistle. Then it stops.
+- Use the matching effect for the action: `whoosh` on a major transition or reveal, `riser` before a payoff, `deephit` on a big number, date, or flag, `paperslide` on a sign or label card, `shutter` on a person or photo reveal, `stamp` on a stamp, `pintick` when a map pin drops, `pencil` when a route draws.
+- No ambience beds. No birdsong, chatter, or waves running under a scene. Silence under the voice is fine and preferred.
+- Do not put a generic whoosh, pop, or wood hit on every entrance.
+- Keep the voice at 100%. Animation sounds stay quieter than the voice, about 70%.
+- If in doubt, leave the sound out. An annoying sound is worse than no sound.
+- Keep the current narrator unless the person picks a new one.
 
-- REMOVE generic whoosh/pop/wood-hit on every element entrance. That is the annoying part. Motion alone makes no sound unless the real thing would.
-- Every sound must be diegetic / scene-true, tied to a visible element or mentioned thing, at natural level under voice: waves at beach/harbour, rain in wet forest, birds in jungle/tea hills, train chug + whistle when train travels, ship horn + water when ship sails, plane whoosh only when plane flies, elephant trumpet/rumble, tuk-tuk engine, market chatter, peeling/scraping bark, quills rustling, bales thud, kitchen sizzle/clink, soda pop + fizz if soda shown, bell at temple, wind on peak.
-- Ambience beds per scene, crossfaded, low: beach waves, forest birds, hill wind, harbour water, plantation birds, kitchen room. A little, not loud — user said "a little rain".
-- A sound with no visible source, or a source with its obvious sound missing, is wrong — same rule as show everything you mention: HEAR everything you show.
-- Keep voice 100% clear, music ducked low, diegetic sounds below voice, never competing, no repetitive identical pops.
-- Voice: keep current narrator unless user picks a new one; generic female Kokoro voices were rejected as too generic (2027-01-01).
-
-### CORRECTION — sparse sounds only, no ambience beds (user angry 2027-01-01)
-
-User: "i said if you mention a bird add that bird sound. instead you fucking add bird sound making this shit even more annoying. graphics are good now the sounds are shitty. feel like watching fucking bird park"
-
-We overdid diegetic ambience. Correct rule:
-- NO continuous ambience beds. No birdsong/chatter/waves running under scenes. Silence under voice+music is fine and preferred.
-- A sound ONLY when that specific thing is mentioned or is the focal element in that moment: bird mentioned/shown focal → one short bird sound; water focal → brief water; soda → pop+fizz; train focal → short whistle/chug; ship → one horn; plane → brief flyby; bark peeling → scrape. Then it stops.
-- Sparse: a handful of short sounds per reel, not every beat, never layered beds, quieter than before, natural.
-- If in doubt, leave it out. Annoying sound is worse than no sound.
-- After Effects style, Lost Ceylon Diaries reference (user 2027-01-01): calm measured narration, ambient cinematic music, archival feel, map overlays, hook question. Matching AE sounds, sparse and tasteful: soft cinematic whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Each sound matches a specific visual action. Not every entrance, not identical pops, no ambience beds.
-- After Effects cinematic sounds, Lost Ceylon Diaries style (user 2027-01-01): calm narrator, cinematic/folk underscoring, hook question, archival/map reveals. Sparse matching AE sound design ONLY: soft whoosh on major transitions/scale reveals, subtle riser before payoff/finale, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards (varied), camera shutter on person/photo reveal, stamp thud on monopoly/tribute, map pin tick + pencil route scratch. Handful per reel, quiet under voice, silence otherwise. Never beds/birdsong/generic pop every entrance.
 - **Correct flag for every nation/era, always** (user 2027-01-01): when British are mentioned/shown use British flag, Dutch → Dutch/VOC flag, Portuguese → Portuguese flag, Arab traders → appropriate period banner/flag, Sri Lanka → real Sri Lanka flag. This applies to ships too: a Portuguese ship flies Portuguese colours, Dutch ship Dutch/VOC, British ship Union Jack/Red Ensign. Never reuse one ship cut-out with Dutch flags for Portuguese/Arab/British beats. Search real period flags, match them, paper-ify. Same for uniforms, buildings, signs of that nation.
 
 ## Lost Ceylon Diaries study (3 reels user sent 2027-01-01)
