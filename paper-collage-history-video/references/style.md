@@ -11,8 +11,8 @@ The approved look is a vintage illustrated book brought to life as a paper colla
 - Several buildings or objects of the same kind are different drawings, never copies of one sticker.
 - Small paper label cards: cream textured fill, bold brown serif text, thin brown border, slightly tilted. Map pins are red with a cream center.
 - Scrapbook pieces when the story has them, such as a newspaper clipping with a masthead, a date, and a short real passage, dropped in tilted.
-- Map scenes: traced from real geography, deep teal paper ocean, tan or muted green paper land with a cream rim and soft shadow, texture speckles, hill contour rings, labelled pins dropping, labels popping, a dotted dark red route drawing on, and a small hero piece following it.
-- A final paper grade over the whole frame: slight desaturation, a warm tint, and fixed paper grain. Captions are drawn after the grade.
+- Map scenes: traced from real geography, deep teal paper ocean, tan or rich green paper land with a cream rim and soft shadow, texture speckles, hill contour rings, labelled pins dropping, labels popping, a dotted dark red route drawing on, and a small hero piece following it.
+- A final paper grade over the whole frame: keep the colors warm and saturated, add a light warm tint and fixed paper grain, and do not desaturate. Captions are drawn after the grade.
 
 ## Motion
 

@@ -34,8 +34,8 @@ def cover_fill(im, w=W, h=H):
     return im.crop((x, y, x + w, y + h))
 
 
-def tint_scene(im, sat=0.86, warm=0.05, contrast=0.97):
-    """Gently mute and warm a painted plate so scenes share one vintage palette."""
+def tint_scene(im, sat=1.12, warm=0.04, contrast=1.02):
+    """Keep a painted plate warm and saturated so scenes stay colorful."""
     a = np.asarray(im.convert("RGB")).astype(np.float32)
     g = a.mean(axis=2, keepdims=True)
     a = g + (a - g) * sat
@@ -46,7 +46,7 @@ def tint_scene(im, sat=0.86, warm=0.05, contrast=0.97):
 
 
 def fit_background(src, dst=None, tint=True):
-    """Prepare a painted background plate: cover-fill to 1080x1920 and mute it slightly."""
+    """Prepare a painted background plate: cover-fill to 1080x1920 and keep its color."""
     im = cover_fill(Image.open(src) if isinstance(src, (str, bytes)) or hasattr(src, "__fspath__") else src)
     if tint:
         im = tint_scene(im)
@@ -95,8 +95,8 @@ def book_paper(h=H, w=W, base=(214, 190, 138), seed=1, fox=14, fox_strength=0.28
 _GRAIN = {}
 
 
-def paper_grade(canvas, sat=0.82, warm=0.03, blue_cut=0.06, lift=4, grain=0.045, seed=4):
-    """Final look for every frame: slight desaturation, warm tint, fixed paper grain.
+def paper_grade(canvas, sat=1.10, warm=0.03, blue_cut=0.02, lift=2, grain=0.035, seed=4):
+    """Final look for every frame: keep colors saturated, light warm tint, fixed paper grain.
 
     The grain uses one fixed pattern, so it does not flicker between frames.
     Call it after the scene and the transition are drawn, and before the caption,

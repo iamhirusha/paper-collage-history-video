@@ -68,7 +68,7 @@ Canvas: **1080×1920, 9:16, 30 fps**. The scene fills the frame edge to edge.
 - Code does not draw scenery or subjects. Do not build mountains, trees, houses, buildings, animals, people, vehicles, or landscapes with `scripts/paperart.py` or any other drawing code. Code may only animate, and draw shadows, labels, captions, map texture, and simple effects such as steam, birds, leaves, and route dots.
 - The 12 to 14 px rim is the width on screen, after the sticker is scaled for the scene. `--border` is measured in pixels of the input image, so choose it from the scale the sticker will be drawn at: `--border` = wanted on-screen rim / (sticker width on screen / input image width). For example, if a 600 px wide input is drawn 300 px wide on screen, the scale is 0.5, so use `--border 26` for a rim of about 13 px. If the sticker is drawn larger than its input, use a smaller `--border`. Check the result on screen, not in the saved PNG.
 - A map scene uses a map traced from real geography, not a stylised blob. See "Map scene" below.
-- Palette is muted and vintage: warm browns, faded reds, dusty blues, cream. Avoid bright poster colors and plastic-looking ice or water.
+- Palette is colorful, warm, and saturated, in the Lost Ceylon Diaries paper-collage style: golden ochre, terracotta, deep red, rich green, turquoise water, warm cream paper, and the real colors of the place. Sad gray, dull brown-gray, sepia wash, washed-out, and muted colors are always a failure. Do not desaturate a scene to make it look vintage. Keep paper grain and cream cut edges, but keep the colors rich. Avoid only plastic-looking ice or water.
 - Scrapbook details are welcome when they belong to the story: torn paper edges, a newspaper clipping, a small label, a stamp. Keep them as paper pieces, not decoration piled on for its own sake.
 - Reject a piece if it looks like a simple cartoon, a vector icon, or a children's sticker sheet, or if it could be mistaken for something else, such as a bullock that reads as a sheep. Regenerate it as a detailed vintage illustration, naming its distinguishing features, until it reads instantly at phone size. Do not ship an ambiguous or crude piece and report it as a weaker scene. Fix it.
 - When a scene shows several of the same kind of thing, such as three buildings, three houses, or two ships, make each one a different drawing. Do not paste copies of one sticker side by side.
@@ -118,7 +118,7 @@ Prepare each plate oversized, so it can drift:
 
 `python scripts/plates.py fit raw/plate_harbor.png plates/plate_harbor.png`
 
-This scales and crops the plate to 1160×2048 and mutes and warms it slightly so all scenes share one palette. (`python scripts/aged.py fit` still makes a still 1080×1920 plate, but the oversized plate is preferred.)
+This scales and crops the plate to 1160×2048 and keeps its warm saturated color. Do not mute or desaturate it. (`python scripts/aged.py fit` still makes a still 1080×1920 plate, but the oversized plate is preferred.)
 
 ### Cut-outs
 
@@ -126,7 +126,7 @@ Prefer an image model that can return a transparent PNG, such as Google Flow or 
 
 Prompt shape:
 
-> A handcrafted paper cut-out sticker of [SUBJECT WITH DISTINGUISHING FEATURES, side view], vintage printed book illustration, illustrated collage, visible paper texture, aged paper grain, faded ink, muted sepia and dusty colors, cream paper border, isolated on a plain flat background, no text, no frame.
+> A handcrafted paper cut-out sticker of [SUBJECT WITH DISTINGUISHING FEATURES, side view], vintage printed book illustration, illustrated collage, visible paper texture, paper grain, rich warm saturated colors of the real subject, cream paper border, isolated on a plain flat background, no text, no frame.
 
 Name the distinguishing features: "humped zebu bullock pulling a wooden cart loaded with coffee sacks", "1860s steam locomotive with tall chimney and cowcatcher", "railway workers carrying a wooden sleeper". Generic names give ambiguous animals and people. Use a side view for anything that travels.
 
@@ -161,7 +161,7 @@ Drop it in tilted, and only print wording that is real.
 ## Map scene
 
 - Trace the real outline of the land from longitude and latitude points, in order around the coast, and project those points onto the canvas. Do not use a narrow stylised blob.
-- Put a cream rim polygon, slightly larger, under the land polygon. Give the land layered paper greens and about 2,600 texture speckles clipped to the land, add contour rings for hills, and use a paper ocean with wave arcs. Keep the approved aged-map colours: a deep teal paper ocean and tan or muted green paper land, full bleed.
+- Put a cream rim polygon, slightly larger, under the land polygon. Give the land layered paper greens and about 2,600 texture speckles clipped to the land, add contour rings for hills, and use a paper ocean with wave arcs. Keep the approved aged-map colours: a deep teal paper ocean and tan or rich green paper land, full bleed.
 - Labelled pins pop at the places in the story, a dotted route draws between them (dark red dots with a cream outline), and a tiny hero piece follows the route.
 - Check the shape against the real geography. A recognisable shape with labels beats a pretty blob.
 
@@ -185,7 +185,7 @@ After the scene and the wipe are drawn, apply the paper grade, then draw the cap
 
 `canvas = paper_grade(canvas)` from `scripts/aged.py`
 
-The grade slightly desaturates the frame, warms it, and adds a fixed paper grain that does not flicker. Captions go on after the grade so they stay clean white and gold. Do not paste a top bar.
+The grade keeps the frame colorful, adds a light warm tint and fixed paper grain that does not flicker, and must not desaturate the picture. Captions go on after the grade so they stay clean white and gold. Do not paste a top bar.
 
 Captions:
 
@@ -202,7 +202,7 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
 
 - No background music unless the person asks for it. Music was rejected as annoying.
 - Voiceover at **100%**, its full recorded level.
-- Sound design is sparse After Effects style: soft whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. A diegetic sound only when that thing is mentioned or is the focal element (bird mentioned -> one short bird sound; train -> whistle; soda -> pop+fizz), short and quiet, then silence. No ambience beds, no birdsong/chatter/waves running under scenes, no generic pop/whoosh on every entrance. A handful of sounds per reel. Animation sounds stay at **70%** of the voice, and the voice stays clear on top.
+- Sound design is sparse After Effects style (Lost Ceylon Diaries reference): soft whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Diegetic sound ONLY when that thing is mentioned/focal (bird mentioned -> one bird sound; train -> whistle; soda -> pop+fizz), short and quiet, then silence. NO ambience beds, no birdsong/chatter/waves running under scenes, no generic pop/whoosh on every entrance. A handful of sounds per reel, voice clear on top.
 - Each sound must match a specific visual action. If in doubt, leave it out. Annoying sound is worse than no sound.
 - Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds are `pop`, `splash`, `whoosh`, and `woodhit` in `assets/sfx`:
 
@@ -335,17 +335,28 @@ The station-sign and Pinterest reference images named in the pull request were n
 - **Sri Lankan vibe elements** (from user's Pinterest reference, use these recognisable things as elements): blue/teal train with people hanging at open doors, Nine Arch Bridge Ella, ELLA station sign, green tuk-tuk, coconut tree hill Mirissa, Galle lighthouse + palm trees at sunset, rope swing over beach with flag, Seema Malaka temple on water, Kandy lake wall, tea hills train curve, stilt/rope swing, red dress coconut hill. Search Pinterest/Google "Sri Lanka" for more real elements for any topic, make paper elements from what you find.
 - General rule for ANY country/topic: search real references for flags, signs, maps, uniforms, buildings before drawing them. Authentic recognisable detail is an attention element; invented wrong detail kills trust with local viewers.
 
-## Sound design: sparse, and only when the thing is shown or mentioned
+## Sound design: diegetic, not generic motion sounds (user 2027-01-01)
 
-Earlier notes asked for scene-true sounds and then for ambience beds. Those beds were rejected. The rule that stands:
+User: ignore voice change; background/motion sounds aren't good, kind of annoying. Make sounds match what is seen/heard: water → water sound, rain → a little rain, bird → bird sound, soda → pop and sparkling. Like that.
 
-- No continuous ambience beds. No birdsong, chatter, or waves running under scenes. Silence under the voice is fine.
-- A sound only when that specific thing is mentioned or is the focal element in that moment: bird mentioned or shown as the focus → one short bird sound; water as the focus → brief water; soda → pop and fizz; train as the focus → short whistle or chug; ship → one horn; plane → brief flyby; bark peeling → scrape. Then it stops.
-- Sparse After Effects sounds, a handful per reel, quiet under the voice: soft whoosh only on a major transition or reveal, subtle riser before a payoff, soft deep hit on a big number, date, or flag reveal, quiet paper slide on a sign or label, camera shutter on a person or photo reveal, stamp thud, map pin tick, route pencil scratch. Never a generic pop or whoosh on every entrance.
+- REMOVE generic whoosh/pop/wood-hit on every element entrance. That is the annoying part. Motion alone makes no sound unless the real thing would.
+- Every sound must be diegetic / scene-true, tied to a visible element or mentioned thing, at natural level under voice: waves at beach/harbour, rain in wet forest, birds in jungle/tea hills, train chug + whistle when train travels, ship horn + water when ship sails, plane whoosh only when plane flies, elephant trumpet/rumble, tuk-tuk engine, market chatter, peeling/scraping bark, quills rustling, bales thud, kitchen sizzle/clink, soda pop + fizz if soda shown, bell at temple, wind on peak.
+- Ambience beds per scene, crossfaded, low: beach waves, forest birds, hill wind, harbour water, plantation birds, kitchen room. A little, not loud — user said "a little rain".
+- A sound with no visible source, or a source with its obvious sound missing, is wrong — same rule as show everything you mention: HEAR everything you show.
+- Keep voice 100% clear, music ducked low, diegetic sounds below voice, never competing, no repetitive identical pops.
+- Voice: keep current narrator unless user picks a new one; generic female Kokoro voices were rejected as too generic (2027-01-01).
+
+### CORRECTION — sparse sounds only, no ambience beds (user angry 2027-01-01)
+
+User: "i said if you mention a bird add that bird sound. instead you fucking add bird sound making this shit even more annoying. graphics are good now the sounds are shitty. feel like watching fucking bird park"
+
+We overdid diegetic ambience. Correct rule:
+- NO continuous ambience beds. No birdsong/chatter/waves running under scenes. Silence under voice+music is fine and preferred.
+- A sound ONLY when that specific thing is mentioned or is the focal element in that moment: bird mentioned/shown focal → one short bird sound; water focal → brief water; soda → pop+fizz; train focal → short whistle/chug; ship → one horn; plane → brief flyby; bark peeling → scrape. Then it stops.
+- Sparse: a handful of short sounds per reel, not every beat, never layered beds, quieter than before, natural.
 - If in doubt, leave it out. Annoying sound is worse than no sound.
-- No background music unless the person asks for it.
-- Voice: keep the current narrator, Kokoro am_michael, unless the person picks a new one. Generic female Kokoro voices were rejected as too generic.
-
+- After Effects style, Lost Ceylon Diaries reference (user 2027-01-01): calm measured narration, ambient cinematic music, archival feel, map overlays, hook question. Matching AE sounds, sparse and tasteful: soft cinematic whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Each sound matches a specific visual action. Not every entrance, not identical pops, no ambience beds.
+- After Effects cinematic sounds, Lost Ceylon Diaries style (user 2027-01-01): calm narrator, cinematic/folk underscoring, hook question, archival/map reveals. Sparse matching AE sound design ONLY: soft whoosh on major transitions/scale reveals, subtle riser before payoff/finale, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards (varied), camera shutter on person/photo reveal, stamp thud on monopoly/tribute, map pin tick + pencil route scratch. Handful per reel, quiet under voice, silence otherwise. Never beds/birdsong/generic pop every entrance.
 - **Correct flag for every nation/era, always** (user 2027-01-01): when British are mentioned/shown use British flag, Dutch → Dutch/VOC flag, Portuguese → Portuguese flag, Arab traders → appropriate period banner/flag, Sri Lanka → real Sri Lanka flag. This applies to ships too: a Portuguese ship flies Portuguese colours, Dutch ship Dutch/VOC, British ship Union Jack/Red Ensign. Never reuse one ship cut-out with Dutch flags for Portuguese/Arab/British beats. Search real period flags, match them, paper-ify. Same for uniforms, buildings, signs of that nation.
 
 ## Lost Ceylon Diaries study (3 reels user sent 2027-01-01)
@@ -361,3 +372,20 @@ Copy:
 - Keep one caption system: bold white serif, size 72, one gold italic keyword, thick black outline, centered near y=1460. Do not switch to bold white all-caps fragments low on the left, and do not mix systems in one reel.
 - Structure hook -> sectioned journey -> reflective one-line thesis close. No spoken CTA/follow ask; ending line is takeaway. The post caption stays a few words, short, clear, and sweet, with no hashtags unless asked.
 - Runtime: list reels can run 2:30, single subject ~1:40 shape safer; ours 60-90s still fine, do not pad.
+
+## UNIVERSAL — any country, any topic (user 2027-01-02)
+
+This skill is NOT Sri Lanka-only. The Sri Lanka rules above are one worked example. Whatever the user names — London/UK, American food, Australia, anywhere, any topic — build it the same way, in that place's own colours and signatures.
+
+Before writing/generating, RESEARCH that place/topic:
+- Search web + Pinterest + Google Images for the real signatures: landmarks, signs, flags, uniforms, vehicles, food, architecture, colours, typography. London = red telephone box, Big Ben, Tube roundel, black cab, red double-decker, Union Jack. American food = diner, burger/fries, Route 66 sign, Stars and Stripes. Australia = Sydney Opera House, red earth, eucalyptus, kangaroo, Southern Cross flag.
+- Find real reference images first, then paper-ify them. Never invent a sign/flag/building from memory when it can be searched.
+- Research the facts/history too, then script from real facts.
+
+Colour everywhere: warm, saturated, attractive, and colorful, matching the place (London red/gold/cream, Australia ochre/turquoise, Sri Lanka green/terracotta/gold). Grey, dull, washed-out, muted, sepia, and sad gray colours are a failure in ANY country. Reject and regenerate with warm saturated golden light in the prompt. Matching colours means the palette fits the place, never that it goes grey for a grey place; even London is warm red, gold and cream paper.
+
+Lost Ceylon Diaries color check (2027-01-02): their paper-collage frames are colorful, not gray. The ice reel uses golden ochre walls, terracotta roofs, deep red floors, rich green palms and walls, turquoise water, deep blue night sky, and a warm yellow sun. Copy that richness of color, with paper grain and cream sticker rims, for every country. Do not copy their top bar or logos. A brown-gray street, a sepia wash, or a desaturated grade fails this check.
+
+Animation everywhere: elements come in from all sides — up, down, sideways — slow, smooth, eased, slight overshoot and settle, parallax layers at different speeds, stagger arrivals. No slideshow, no static poster holds, in any topic.
+
+Everything else in this skill applies universally: hook first 2s, new visual every 2-4s, show everything mentioned, named people labelled, real signs/flags/maps for that nation and era including on ships/vehicles, detailed generated plates + cut-outs (generate beauty, code motion), no music unless asked, sparse cinematic sound only when focal, no ambience beds, one caption system, reflective close no spoken CTA, 1080p only + thumbnail full hook + caption + description, full-size frame check every scene.
