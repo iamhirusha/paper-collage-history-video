@@ -11,9 +11,9 @@ so it never pops in or out.
 
 Usage in a render script:
 
-  from transitions import wipe_windows, active_wipe, wipe_pose, scene_under_wipe
+  from transitions import rounded_starts, wipe_windows, active_wipe, wipe_pose, scene_under_wipe
 
-  STARTS = [5.75, 10.85, 20.15]          # start time of every scene after the first
+  STARTS = rounded_starts([5.75, 10.85, 20.15])  # whole-frame scene starts
   WIPES = wipe_windows(STARTS)          # 0.32 s windows centered on each cut
 
   def render_frame(t):
@@ -37,12 +37,28 @@ import math
 from engine import W, H, lerp, prog, ease_in_out
 
 WIPE_SECONDS = 0.32
+FPS = 30
+
+
+def frame_time(t, fps=FPS):
+    """Round a time to the nearest whole frame, so cuts land on a frame."""
+    return round(t * fps) / fps
+
+
+def rounded_starts(scene_starts, fps=FPS):
+    """Scene starts rounded to whole frames; use for scene list AND wipes."""
+    return [frame_time(st, fps) for st in scene_starts]
 
 
 def wipe_windows(scene_starts, duration=WIPE_SECONDS):
-    """Windows (start, middle, end) centered on each scene change."""
+    """Windows (start, middle, end) centered on each scene change.
+
+    Middles are rounded to whole frames with frame_time, the same rounding
+    scene_for applies to the scene list, so the wipe middle and the scene
+    cut are the same instant even for tall or round wipe objects.
+    """
     half = duration / 2
-    return [(st - half, st, st + half) for st in scene_starts]
+    return [(st - half, st, st + half) for st in rounded_starts(scene_starts)]
 
 
 def active_wipe(t, windows):
@@ -83,10 +99,13 @@ def wipe_pose(wipe, sprite, y=None, margin=1.15, rot_from=-10, rot_to=8, pad=60)
 
 
 def scene_for(t, scenes):
-    """scenes is a list of (start, scene_function) in time order."""
+    """scenes is a list of (start, scene_function) in time order.
+
+    Starts are rounded to whole frames, matching wipe_windows.
+    """
     fn = scenes[0][1]
     for st, f in scenes:
-        if t >= st:
+        if t >= frame_time(st):
             fn = f
     return fn
 

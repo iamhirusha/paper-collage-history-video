@@ -55,6 +55,7 @@ def main():
         raise SystemExit(__doc__.strip())
     frame, out, line1 = sys.argv[1:4]
     line2 = sys.argv[4] if len(sys.argv) > 4 else ""
+    Path(out).expanduser().parent.mkdir(parents=True, exist_ok=True)
     make_thumbnail(frame, line1, line2).save(out, quality=93)
     print(out)
 

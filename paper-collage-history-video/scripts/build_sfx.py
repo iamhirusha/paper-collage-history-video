@@ -7,7 +7,8 @@ Usage:
 
 sfx_timeline.json is a list such as:
   [{"time": 0.4, "sound": "whoosh"}, {"time": 2.1, "sound": "pop"}]
-Sounds: pop, splash, whoosh, woodhit. Time is in seconds.
+Sounds: pop, splash, whoosh, woodhit, riser, deephit, paperslide, shutter,
+stamp, mappin, pencilscratch. Time is in seconds.
 
 voice_timing.json or captions.json can also be passed as the timeline; a whoosh
 is placed at the start of each line or caption. If no timeline is given, use
@@ -19,7 +20,8 @@ import numpy as np
 
 SR = 48000
 SFX = Path(__file__).resolve().parent.parent / "assets" / "sfx"
-SOUNDS = ("pop", "splash", "whoosh", "woodhit")
+SOUNDS = ("pop", "splash", "whoosh", "woodhit", "riser", "deephit",
+          "paperslide", "shutter", "stamp", "mappin", "pencilscratch")
 
 def load(path):
     raw = subprocess.check_output([

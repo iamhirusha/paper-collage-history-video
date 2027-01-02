@@ -200,11 +200,11 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
 
 ## Sound
 
-- Add matching background music by default: calm instrumental matching topic/place/mood, no vocals, low and ducked under narration, audible in pauses, fade in/out, thin for sombre sections. Only leave music out if asked. No phonk/trap unless asked.
+- No music unless the user asks for it. If they ask, add matching calm instrumental (topic/place/mood, no vocals), low under the narration, fade in/out. No phonk/trap unless asked.
 - Voiceover at **100%**, its full recorded level.
-- Sound design is sparse After Effects style (Lost Ceylon Diaries reference): soft whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Diegetic sound ONLY when that thing is mentioned/focal (bird mentioned -> one bird sound; train -> whistle; soda -> pop+fizz), short and quiet, then silence. NO ambience beds, no birdsong/chatter/waves running under scenes, no generic pop/whoosh on every entrance. A handful of sounds per reel, voice clear on top.
+- Sound design is sparse: a few short, quiet sounds per reel, each tied to a visible or mentioned thing (see "Sound design" below). No ambience beds, no generic pop/whoosh on every entrance. Silence otherwise.
 - Each sound must match a specific visual action. If in doubt, leave it out. Annoying sound is worse than no sound.
-- Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds are `pop`, `splash`, `whoosh`, and `woodhit` in `assets/sfx`:
+- Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds are `pop`, `splash`, `whoosh`, `woodhit`, `riser`, `deephit`, `paperslide`, `shutter`, `stamp`, `mappin`, and `pencilscratch` in `assets/sfx`:
 
   ```json
   [
@@ -221,7 +221,7 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
   - Without a timeline, `python scripts/build_sfx.py voice.wav sfx.wav` uses `voice_timing.json` beside the voice file, or else in the current directory. Use `[]` as the timeline for a silent effects track.
 - Then mix:
   `python scripts/mix.py voice.wav sfx.wav mix.wav 0.70`
-- `scripts/make_sfx.py` can write simple whoosh, pop, wood-hit, and splash sounds if no sound library is available.
+- `scripts/make_sfx.py` synthesizes all of them (`pop`, `splash`, `whoosh`, `woodhit`, `riser`, `deephit`, `paperslide`, `shutter`, `stamp`, `mappin`, and `pencilscratch`) if no sound library is available.
 
 ## Quality gate, before the full render
 
@@ -249,7 +249,7 @@ Check before delivering:
 - Each transition is a quick sweep, about a third of a second, and the wipe object does not stay over the subject, or a 0.6 second paper-layer slide.
 - No caption leaves one word alone on a line.
 - Each scene shows what the narration says at that moment.
-- Voice is easy to hear. Matching music ducked underneath, sparse AE/diegetic sounds quiet, no ambience beds.
+- Voice is easy to hear. No music unless the user asked for it, sparse sounds quiet and tied to what is shown, no ambience beds.
 - Watch or sample the whole length, including transitions.
 
 ## Caption, description, and thumbnail
@@ -282,7 +282,7 @@ Deliver the MP4 together with the caption, the description, and the thumbnail. S
 - Do not add a branded header.
 - Do not letterbox or leave a margin.
 - Do not put captions at the bottom.
-- Do not leave out matching music by default, and do not add loud/vocal/mismatched music, ambience beds, or generic motion sounds on every entrance.
+- Do not add music unless the user asks, and do not add loud/vocal/mismatched music, ambience beds, or generic motion sounds on every entrance.
 - Do not make a multi-part series.
 - Do not present a sequence of still images as this style.
 - Do not draw scenery or subjects in code.
@@ -334,28 +334,14 @@ Reference images saved: `references/sri-lanka-station-signs-reference.png`, `ref
 - **Sri Lankan vibe elements** (from user's Pinterest reference, use these recognisable things as elements): blue/teal train with people hanging at open doors, Nine Arch Bridge Ella, ELLA station sign, green tuk-tuk, coconut tree hill Mirissa, Galle lighthouse + palm trees at sunset, rope swing over beach with flag, Seema Malaka temple on water, Kandy lake wall, tea hills train curve, stilt/rope swing, red dress coconut hill. Search Pinterest/Google "Sri Lanka" for more real elements for any topic, make paper elements from what you find.
 - General rule for ANY country/topic: search real references for flags, signs, maps, uniforms, buildings before drawing them. Authentic recognisable detail is an attention element; invented wrong detail kills trust with local viewers.
 
-## Sound design: diegetic, not generic motion sounds (user 2027-01-01)
+## Sound design: sparse, tied to what is shown (user 2027-01-01)
 
-User: ignore voice change; background/motion sounds aren't good, kind of annoying. Make sounds match what is seen/heard: water → water sound, rain → a little rain, bird → bird sound, soda → pop and sparkling. Like that.
+- A few short, quiet sounds per reel, each tied to a visible or mentioned thing at that moment: bird mentioned -> one short bird sound; train focal -> brief whistle; soda shown -> pop and fizz; sign card -> `paperslide`; person/photo reveal -> `shutter`; big number/date/flag -> `deephit`; payoff -> short `riser`; stamp/monopoly -> `stamp`; map pin -> `mappin`; route drawing -> `pencilscratch`; major transition -> soft `whoosh`. Then it stops.
+- No ambience beds, ever. No birdsong, chatter, waves, or rain running under scenes, and no generic pop/whoosh on every entrance. Silence otherwise is fine and preferred.
+- No music unless the user asks for it. If they ask, matching calm instrumental, low under the voice.
+- Voice 100% clear on top. If in doubt, leave the sound out; annoying sound is worse than no sound.
+- Keep the current narrator unless the user picks a new one; generic female Kokoro voices were rejected as too generic (2027-01-01).
 
-- REMOVE generic whoosh/pop/wood-hit on every element entrance. That is the annoying part. Motion alone makes no sound unless the real thing would.
-- Every sound must be diegetic / scene-true, tied to a visible element or mentioned thing, at natural level under voice: waves at beach/harbour, rain in wet forest, birds in jungle/tea hills, train chug + whistle when train travels, ship horn + water when ship sails, plane whoosh only when plane flies, elephant trumpet/rumble, tuk-tuk engine, market chatter, peeling/scraping bark, quills rustling, bales thud, kitchen sizzle/clink, soda pop + fizz if soda shown, bell at temple, wind on peak.
-- Ambience beds per scene, crossfaded, low: beach waves, forest birds, hill wind, harbour water, plantation birds, kitchen room. A little, not loud — user said "a little rain".
-- A sound with no visible source, or a source with its obvious sound missing, is wrong — same rule as show everything you mention: HEAR everything you show.
-- Keep voice 100% clear, music ducked low, diegetic sounds below voice, never competing, no repetitive identical pops.
-- Voice: keep current narrator unless user picks a new one; generic female Kokoro voices were rejected as too generic (2027-01-01).
-
-### CORRECTION — sparse sounds only, no ambience beds (user angry 2027-01-01)
-
-User: "i said if you mention a bird add that bird sound. instead you fucking add bird sound making this shit even more annoying. graphics are good now the sounds are shitty. feel like watching fucking bird park"
-
-We overdid diegetic ambience. Correct rule:
-- NO continuous ambience beds. No birdsong/chatter/waves running under scenes. Silence under voice+music is fine and preferred.
-- A sound ONLY when that specific thing is mentioned or is the focal element in that moment: bird mentioned/shown focal → one short bird sound; water focal → brief water; soda → pop+fizz; train focal → short whistle/chug; ship → one horn; plane → brief flyby; bark peeling → scrape. Then it stops.
-- Sparse: a handful of short sounds per reel, not every beat, never layered beds, quieter than before, natural.
-- If in doubt, leave it out. Annoying sound is worse than no sound.
-- After Effects style, Lost Ceylon Diaries reference (user 2027-01-01): calm measured narration, ambient cinematic music, archival feel, map overlays, hook question. Matching AE sounds, sparse and tasteful: soft cinematic whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Each sound matches a specific visual action. Not every entrance, not identical pops, no ambience beds.
-- After Effects cinematic sounds, Lost Ceylon Diaries style (user 2027-01-01): calm narrator, cinematic/folk underscoring, hook question, archival/map reveals. Sparse matching AE sound design ONLY: soft whoosh on major transitions/scale reveals, subtle riser before payoff/finale, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards (varied), camera shutter on person/photo reveal, stamp thud on monopoly/tribute, map pin tick + pencil route scratch. Handful per reel, quiet under voice, silence otherwise. Never beds/birdsong/generic pop every entrance.
 - **Correct flag for every nation/era, always** (user 2027-01-01): when British are mentioned/shown use British flag, Dutch → Dutch/VOC flag, Portuguese → Portuguese flag, Arab traders → appropriate period banner/flag, Sri Lanka → real Sri Lanka flag. This applies to ships too: a Portuguese ship flies Portuguese colours, Dutch ship Dutch/VOC, British ship Union Jack/Red Ensign. Never reuse one ship cut-out with Dutch flags for Portuguese/Arab/British beats. Search real period flags, match them, paper-ify. Same for uniforms, buildings, signs of that nation.
 
 ## Lost Ceylon Diaries study (3 reels user sent 2027-01-01)
@@ -385,4 +371,4 @@ Colour everywhere: warm, saturated, attractive, matching the place (London red/g
 
 Animation everywhere: elements come in from all sides — up, down, sideways — slow, smooth, eased, slight overshoot and settle, parallax layers at different speeds, stagger arrivals. No slideshow, no static poster holds, in any topic.
 
-Everything else in this skill applies universally: hook first 2s, new visual every 2-4s, show everything mentioned, named people labelled, real signs/flags/maps for that nation and era including on ships/vehicles, detailed generated plates + cut-outs (generate beauty, code motion), matching music for that place/mood, sparse cinematic sound only when focal, no ambience beds, one caption system, reflective close no spoken CTA, 1080p only + thumbnail full hook + caption + description, full-size frame check every scene.
+Everything else in this skill applies universally: hook first 2s, new visual every 2-4s, show everything mentioned, named people labelled, real signs/flags/maps for that nation and era including on ships/vehicles, detailed generated plates + cut-outs (generate beauty, code motion), music only if the user asks, sparse sound only when focal, no ambience beds, one caption system, reflective close no spoken CTA, 1080p only + thumbnail full hook + caption + description, full-size frame check every scene.

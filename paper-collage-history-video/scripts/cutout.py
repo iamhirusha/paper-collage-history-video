@@ -51,6 +51,9 @@ def cutout(src, dst, tol=34, border=12, upscale=2, keep_holes=False, extra_bg=No
     else:
         out = rgba
     out = out.crop(out.getbbox())
+    parent = os.path.dirname(os.path.expanduser(str(dst)))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     out.save(dst)
     return out
 
