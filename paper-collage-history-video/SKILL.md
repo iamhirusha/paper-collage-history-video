@@ -202,7 +202,7 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
 
 - No background music unless the person asks for it. Music was rejected as annoying.
 - Voiceover at **100%**, its full recorded level.
-- Sound design is sparse After Effects style (Lost Ceylon Diaries reference): soft whoosh only on major transitions/reveals, subtle riser before payoff, soft deep hit on big number/date/flag reveal, quiet paper slide on sign/label cards, camera shutter on person/photo reveal, stamp thud, map pin tick, route pencil scratch. Diegetic sound ONLY when that thing is mentioned/focal (bird mentioned -> one bird sound; train -> whistle; soda -> pop+fizz), short and quiet, then silence. NO ambience beds, no birdsong/chatter/waves running under scenes, no generic pop/whoosh on every entrance. A handful of sounds per reel, voice clear on top.
+- Sound design is sparse: a few short, quiet sounds per reel, each tied to a visible or mentioned thing (see "Sound design" below). No ambience beds, no generic pop/whoosh on every entrance. Silence otherwise.
 - Each sound must match a specific visual action. If in doubt, leave it out. Annoying sound is worse than no sound.
 - Create `sfx_timeline.json`, a list of events with time in seconds from the start of the voice. Available sounds in `assets/sfx` are `pop`, `splash`, `whoosh`, `woodhit`, `riser`, `deephit`, `paperslide`, `shutter`, `stamp`, `pintick`, and `pencil`:
 
@@ -221,7 +221,7 @@ Render frames to `frames/%05d.jpg`. If you change the layout, render into a new 
   - Without a timeline, `python scripts/build_sfx.py voice.wav sfx.wav` uses `voice_timing.json` beside the voice file, or else in the current directory. Use `[]` as the timeline for a silent effects track.
 - Then mix:
   `python scripts/mix.py voice.wav sfx.wav mix.wav 0.70`
-- `scripts/make_sfx.py` can write simple whoosh, pop, wood-hit, and splash sounds if no sound library is available.
+- `scripts/make_sfx.py` synthesizes all of them (`pop`, `splash`, `whoosh`, `woodhit`, `riser`, `deephit`, `paperslide`, `shutter`, `stamp`, `pintick`, and `pencil`) if no sound library is available.
 
 ## Quality gate, before the full render
 
@@ -378,3 +378,23 @@ Lost Ceylon Diaries color check (2027-01-02): their paper-collage frames are col
 Animation everywhere: elements come in from all sides — up, down, sideways — slow, smooth, eased, slight overshoot and settle, parallax layers at different speeds, stagger arrivals. No slideshow, no static poster holds, in any topic.
 
 Everything else in this skill applies universally: hook first 2s, new visual every 2-4s, show everything mentioned, named people labelled, real signs/flags/maps for that nation and era including on ships/vehicles, detailed generated plates + cut-outs (generate beauty, code motion), no music unless asked, sparse cinematic sound only when focal, no ambience beds, one caption system, reflective close no spoken CTA, 1080p only + thumbnail full hook + caption + description, full-size frame check every scene.
+
+## Delivery (user 2027-01-01)
+- ONLY 1080p video from now. Do not make/send 720p versions.
+- Always deliver with the video: thumbnail + Instagram caption + description.
+
+## Colour correction (user 2027-01-02, tea reel)
+Warm saturated does NOT mean oversaturated neon. Tea reel colours were too much and gave an Indian look. Palette: warm, natural, paper-like, like Sigiriya/cinnamon reels — rich but believable, golden light, no neon turquoise/pink/orange overload, no rainbow awnings. Country look must be that country specifically: Sri Lanka must not read as India (avoid Indian street/awning/colour clichés, research real Sri Lankan kade/bakery/home look). Grey is failure, neon is also failure. Aim middle: warm natural paper.
+Animation correction same reel: still felt slideshow with some animations. Elements must continuously travel/assemble/transform, layers move at different speeds, hero elements move across frame, camera punch-ins, steam/pour/dunk actions performed, something moving every second. Pops on a static plate = slideshow = failure.
+
+## STYLE LOCK (user 2027-01-02)
+Previous reels (Sigiriya, cinnamon, tourism, Kandy remake) were so good — that exact style is locked. Do not change visual style, palette, captions or music approach without user explicitly asking. New topics/countries use same style with that place's real signatures, colours natural warm paper like previous reels.
+
+## STYLE ANCHOR — Lost Ceylon Diaries (user 2027-01-02: "we are going away from that style")
+Every reel must stay in Lost Ceylon Diaries style as studied: calm measured documentary narrator, short sentences with pauses, hook question/promise first 2s, no series header or top bar, show thing when said with exaggerated scale for memory objects, hard cuts new visual 3-6s (2-4 punchy), one caption system (ours serif + gold keyword), reflective one-line thesis close, no spoken CTA, natural warm paper colours, archival/cinematic feel, map/sign/flag reveals. Previous good reels (Sigiriya/cinnamon/tourism/Kandy) are our version of that style — match them. Neon, grey, slideshow, ambience beds, generic pops = drifting away = failure.
+
+## Voices user picked (2027-01-02)
+Funny, happy, natural podcast voices, Muse tts speed 108, Sinhala words phonetic in voice script only (kee-ree teh, kah-hah-tah, hah-koo-roo, teh eh-kahk boh-moo-dah), captions correct spelling:
+- Funny male: avocado_v2:vd2_r8_rep5k_2641_v068_28k_g5k (Jubilant Tower, cheerful) — user: "this one is good"
+- Wacky low playful female: avocado_v2:vd3_vd2_r8_rep1k_0757_v068_28k_g5k (Wacky Haystack, American low cheerful) — user: "2 is good"
+Use these when user wants funny/happy delivery; calm documentary narrator remains for Lost Ceylon history style unless he asks funny. Real Sinhala gTTS voice rejected: not cheerful.
